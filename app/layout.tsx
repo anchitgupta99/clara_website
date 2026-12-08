@@ -25,25 +25,19 @@ export const metadata: Metadata = {
   },
 };
 
-/* Runs before paint so a dark-mode visitor never sees a light flash. */
-const themeScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem("clara-theme");
-    var dark = stored ? stored === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (dark) document.documentElement.classList.add("dark");
-  } catch (e) {}
-})();
-`;
-
+/* The marketing site is light only: nothing ever sets `.dark` on <html>.
+   Font variables go on <html> because the theme tokens that reference them
+   (--font-sans, --font-mono) are declared on :root. */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      style={{ colorScheme: "light" }}
+      className={`${roboto.variable} ${robotoMono.variable}`}
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -51,7 +45,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0&display=swap"
         />
       </head>
-      <body className={`${roboto.variable} ${robotoMono.variable}`}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

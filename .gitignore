@@ -11,3 +11,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .vercel
+
+# Source art packs (huge). Recoloured exports live in public/backgrounds.
+/aura-waves-gradient-backgrounds-*/
+/gradient-mesh-background-collection-*/

@@ -8,7 +8,7 @@ npm install
 npm run dev     # http://localhost:3000
 ```
 
-Visit `/style-guide` for a living render of every token in both themes.
+The site is light theme only.
 
 ## Theme
 
@@ -52,11 +52,27 @@ codebases.
 references, which would strip most of the ramps. `static` emits all of them, so
 `var(--color-pink-50)` works from an inline style or from third-party code.
 
-### Dark mode
+### Light only
 
-Driven by a `dark` class on `<html>`, set before paint by an inline script in
-`app/layout.tsx` so there is no flash. It reads `localStorage` first and falls
-back to the system preference. `components/theme-toggle.tsx` flips it.
+The page itself is light. Dark areas of the landing page (nav, hero copy, the
+solution block, the closing CTA and footer) add the `dark` class to that
+element only, so the same semantic tokens flip to their dark values inside it.
+
+### Colour rules
+
+- Text and icons: `content-*` tokens (or a brand accent primitive such as `brand-25`).
+- Backgrounds: `surface-*` tokens, brand gradients, or the recoloured art.
+- Borders: `border-*` tokens.
+
+Never use a `content-*` (text) colour as a surface.
+
+### Background art
+
+`public/backgrounds/*.webp` are the Aura Waves and Gradient Mesh packs,
+gradient-mapped onto the Claritel ramps: brand indigo as the main colour, with
+brand-secondary violet and the Clara pink / cyan extension ramps as accents.
+The `.dark` block in `app/theme.css` is kept so the tokens stay in step with
+the Clara app.
 
 ### Utilities
 
