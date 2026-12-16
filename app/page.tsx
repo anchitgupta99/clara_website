@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Icon } from "@/components/icon";
+import { CapabilityRail, type Capability } from "@/components/site/capability-rail";
 import { Faq, type FaqItem } from "@/components/site/faq";
 import { ProblemShowcase, type Problem } from "@/components/site/problem-showcase";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
-import { SolutionTabs, type Capability } from "@/components/site/solution-tabs";
 import { Pill, container, h2 } from "@/components/site/ui";
 import { OrbitHero } from "@/components/ui/orbit-hero";
 
@@ -77,8 +77,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Ops Efficiency",
     title: "Scale your operations, not your headcount",
-    icon: "groups",
-    chips: ["Repeatable interactions", "Routine tasks handled", "Focus on high stakes calls"],
+    art: "ops",
     body: [
       "Your customer interactions grow while your headcount isn’t surging. Clara, a voice agent for BFSI, enterprises, automobile, etc., enables repeatable customer interactions and routine tasks. Your operations team can manage more work while focusing on high stakes conversations, thus driving outcomes.",
     ],
@@ -86,8 +85,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Multi-Level Orchestration",
     title: "Orchestrate every step, let work move forward",
-    icon: "account_tree",
-    chips: ["Data retrieval", "Webhook triggered", "Function call"],
+    art: "orchestration",
     body: [
       "Clara connects conversation with multi-level workflows and the actions needed to move them forward. This includes data retrieval, webhook triggering, and function calls for post-customer experience.",
       "Built-in conversation guardrails keep every interaction aligned with business rules so automation remains controlled and achieves the intended outcomes.",
@@ -96,8 +94,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Omnichannel Support",
     title: "One customer, every channel, one connected experience",
-    icon: "forum",
-    chips: ["Voice", "Messaging", "Context retained"],
+    art: "channels",
     body: [
       "Customers reach your enterprise through multiple channels. But teams shouldn’t have to start from scratch.",
       "Clara’s omnichannel capabilities bring customer interactions together in a unified system. This provides a connected experience while retaining the context of conversations.",
@@ -106,8 +103,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Action based Voice AI",
     title: "Conversational agents for business that get the work done",
-    icon: "bolt",
-    chips: ["Booking managed", "Follow-up scheduled", "CRM & database updated"],
+    art: "action",
     body: [
       "Clara does more than respond to customer queries. It triggers actions within defined workflows to help manage bookings, customer updates, and follow-ups, and updates the CRM and database. Thus, conversations lead to meaningful results.",
     ],
@@ -115,8 +111,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Global Reach & 24/7 Availability",
     title: "Expand your business beyond borders, let it work round-the-clock",
-    icon: "travel_explore",
-    chips: ["International calling", "24/7 availability", "Every time zone"],
+    art: "globe",
     body: [
       "Customers don’t call during your fixed working hours. Especially when dealing with international clients, as everyone expands their operations globally.",
       "With international calling and 24/7 availability, Clara helps businesses reach customers globally across different industries and time zones without your team having to stretch every work hour. This builds customer loyalty, signals reliability, and thus enhances your business's credibility and reputation.",
@@ -125,8 +120,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Customer Engagement",
     title: "Every lead and follow-up counts, keep the opportunity moving",
-    icon: "campaign",
-    chips: ["Inbound inquiries", "Outbound follow-ups", "Journey kept moving"],
+    art: "funnel",
     body: [
       "Each missed call and delayed follow-up could mean lost revenue. Clara supports inbound and outbound customer engagement. This helps your business respond to inquiries, follow up with prospects, and keep the customer journey moving.",
     ],
@@ -134,8 +128,7 @@ const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Human Hand-off",
     title: "Pass the conversation. Not the customer's burden",
-    icon: "support_agent",
-    chips: ["Priority-based escalation", "Routed to the right team", "Context via agent assist"],
+    art: "handoff",
     body: [
       "Clara recognizes when a conversation needs priority-based escalation to a human agent. It transfers the call to the right team, and the agent assist provides the necessary context to the human agent to efficiently take the conversation forward.",
       "Your customers can move from AI to human support without having to start over or repeat their information.",
@@ -362,16 +355,15 @@ export default function Home() {
 
         {/* 4 · Solution */}
         <section id="solutions" className="scroll-mt-20 px-3 sm:px-6">
-          <div className="dark mx-auto max-w-[1400px] rounded-[28px] bg-surface-background px-6 py-14 text-content-primary sm:px-12 lg:px-16 lg:py-20">
-            <Pill icon="auto_awesome">The solution</Pill>
-            <div className="mb-14 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="dark mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-surface-background py-14 text-content-primary lg:py-20">
+            <div className="mb-12 flex flex-col gap-6 px-6 sm:px-12 lg:flex-row lg:items-end lg:justify-between lg:px-16">
               <h2 className={`${h2} max-w-xl`}>Meet Clara: Your reliable AICXO</h2>
               <p className="max-w-md text-base leading-relaxed text-content-secondary">
                 Your agentic AI voice agent, Clara, enables business automation for customer experiences like calls and
                 messaging, and for supporting outcomes.
               </p>
             </div>
-            <SolutionTabs items={CAPABILITIES} />
+            <CapabilityRail items={CAPABILITIES} gutter="px-6 sm:px-12 lg:px-16" />
           </div>
         </section>
 

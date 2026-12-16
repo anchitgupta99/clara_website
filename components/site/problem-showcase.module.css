@@ -124,7 +124,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--color-brand-5);
+  background: var(--color-neutral-10);
   color: var(--color-brand-99);
 }
 .problemHead {
@@ -148,9 +148,9 @@
   align-items: center;
   gap: 7px;
   padding: 5px 12px 5px 9px;
-  border: 1px solid rgb(180 180 236 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.15);
   border-radius: 999px;
-  background: rgb(180 180 236 / 0.14);
+  background: rgb(255 255 255 / 0.07);
   color: var(--color-brand-80);
   font-size: 12px;
   line-height: 18px;
@@ -161,7 +161,7 @@
   gap: 10px;
   margin: 8px 16px 16px;
   padding: 11px 13px;
-  border: 1px solid rgb(180 180 236 / 0.3);
+  border: 1px solid rgb(255 255 255 / 0.15);
   border-radius: 10px;
   color: var(--color-brand-40);
   font-size: 12px;
@@ -299,7 +299,7 @@
 .big b:nth-child(5n + 2) { height: 40%; }
 .current .flat b { animation: none; transform: scaleY(0.06); transition: transform 0.4s; }
 
-.day { position: relative; height: 46px; border-radius: 10px; background: var(--color-brand-5); }
+.day { position: relative; height: 46px; border-radius: 10px; background: var(--color-neutral-10); }
 .open {
   position: absolute;
   inset: 0 25% 0 37.5%;

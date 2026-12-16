@@ -1,0 +1,111 @@
+/* Lines, fills and motion for capability-art.tsx. Colours from app/theme.css.
+   Cards that hold a drawing carry the `data-art-card` attribute, which is
+   what the hover motion listens to. */
+
+.art {
+  --paper: #131516;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.side, .top { fill: var(--paper); }
+.line { stroke: var(--color-brand-60); }
+.dim { stroke: color-mix(in srgb, var(--color-brand-50) 46%, var(--paper)); }
+.solid { stroke: var(--color-brand-60); }
+.solid .side { fill: url(#cap-side); }
+.solid .top { fill: url(#cap-top); }
+.art .grain { fill: url(#cap-grain); stroke: none; }
+.ghost { stroke: color-mix(in srgb, var(--color-brand-50) 34%, transparent); stroke-dasharray: 3 4; }
+.cage { stroke: color-mix(in srgb, var(--color-brand-50) 30%, transparent); }
+.slot { stroke: var(--color-brand-30); stroke-dasharray: 4 4; }
+.detail { stroke: color-mix(in srgb, var(--color-brand-60) 55%, transparent); }
+.label { fill: var(--color-brand-50); font-size: 11px; font-weight: 500; text-anchor: middle; }
+
+.opsHover, .orcHover, .chHover, .actTile, .actHover, .globeHover, .funHover, .handA, .handB {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ops: the stack breathes; hovering opens it up. */
+.opsLoop { animation: ops 4.5s ease-in-out infinite; }
+@keyframes ops { 50% { transform: translateY(calc(var(--i) * -3px)); } }
+[data-art-card]:hover .opsHover { transform: translateY(calc(var(--i) * -6px)); }
+
+/* Orchestration: each layer lights up as the signal reaches it. */
+.orcNode { opacity: 0.25; animation: orc-node 4.4s ease-in-out infinite both; }
+@keyframes orc-node { 0%, 55%, 100% { opacity: 0.25; } 12%, 34% { opacity: 1; } }
+.orcSignal { fill: var(--color-brand-80); opacity: 0; animation: orc-signal 4.4s ease-in infinite both; }
+@keyframes orc-signal {
+  0%, 12% { opacity: 0; transform: translateY(-34px); }
+  16% { opacity: 1; }
+  25% { opacity: 1; transform: translateY(0); }
+  28%, 100% { opacity: 0; transform: translateY(0); }
+}
+[data-art-card]:hover .orcHover { transform: translateY(calc(var(--i) * -7px)); }
+
+/* Channels: panels slide along their own axis until they meet. */
+.chLoop { animation: channels 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes channels {
+  0%, 20%, 100% { transform: none; }
+  50%, 70% { transform: translate(calc(var(--i) * 13px), calc(var(--i) * -7.5px)); }
+}
+[data-art-card]:hover .chHover { transform: translate(calc(var(--i) * 9px), calc(var(--i) * -5.2px)); }
+
+/* Action: the tile lands, then lifts for the next job. */
+.actLoop { animation: act 4.5s infinite; }
+@keyframes act {
+  0%, 25% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.4); }
+  38%, 72% { transform: translateY(54px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  95%, 100% { transform: none; }
+}
+.actTile { animation: act-ripple 4.5s ease-in-out calc(var(--i) * 70ms) infinite; }
+@keyframes act-ripple { 0%, 37%, 52%, 100% { translate: 0 0; } 43% { translate: 0 4px; } }
+.actGuide { stroke: var(--color-brand-30); stroke-dasharray: 3 4; animation: act-guide 4.5s infinite; }
+@keyframes act-guide { 0%, 25%, 95%, 100% { opacity: 1; } 34%, 76% { opacity: 0; } }
+[data-art-card]:hover .actTile { transform: translateY(calc(var(--i) * 2px)); }
+
+/* Globe: it turns while the light circles in front and behind. */
+.globe { fill: url(#cap-globe); stroke: var(--color-brand-60); }
+.orbit { stroke: color-mix(in srgb, var(--color-brand-50) 60%, transparent); stroke-dasharray: 3 4; }
+.meridian { transform-box: fill-box; transform-origin: center; vector-effect: non-scaling-stroke; animation: meridian 9s ease-in-out infinite alternate; }
+@keyframes meridian { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+.satellite { fill: var(--color-brand-80); filter: drop-shadow(0 0 6px var(--color-brand-30)); offset-distance: 25%; animation: orbit 7s linear infinite; }
+@keyframes orbit {
+  0% { offset-distance: 0%; opacity: 1; }
+  52% { opacity: 1; }
+  60%, 90% { opacity: 0; }
+  98% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 1; }
+}
+.globeHover { transform-box: fill-box; transform-origin: center; }
+[data-art-card]:hover .globeHover { transform: scale(1.06); }
+
+/* Funnel: the highlight passes from the widest layer to the narrowest. */
+.funLead { opacity: 0; animation: fun 4.4s ease-in-out infinite both; }
+@keyframes fun { 0%, 42%, 100% { opacity: 0; } 10%, 24% { opacity: 1; } }
+[data-art-card]:hover .funHover { transform: translateY(calc((var(--i) - 1) * -5px)); }
+
+/* Hand-off: the block travels the arc, then a new one starts. */
+.handLoop { animation: hand 5s infinite both; }
+@keyframes hand {
+  0% { opacity: 0; transform: translateY(-8px); }
+  8%, 24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.75, 0.6); }
+  33% { transform: translate(33px, -34px); animation-timing-function: linear; }
+  41% { transform: translate(90px, -46px); animation-timing-function: linear; }
+  49% { transform: translate(147px, -34px); animation-timing-function: cubic-bezier(0.25, 0.4, 0.55, 1); }
+  60%, 88% { opacity: 1; transform: translate(180.1px, 0); }
+  97%, 100% { opacity: 0; transform: translate(180.1px, 0); }
+}
+[data-art-card]:hover .handA { transform: translateX(-5px); }
+[data-art-card]:hover .handB { transform: translateX(5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .art * { animation: none !important; transition: none !important; }
+  .orcNode { opacity: 1; }
+  .funHover:nth-of-type(3) .funLead { opacity: 1; }
+}
