@@ -155,7 +155,7 @@ const OUTCOMES: { icon: string; title: string; body: string; bg: string }[] = [
   {
     icon: "support_agent",
     title: "Escalated conversations",
-    body: "Hands high-stakes calls to a human agent, with the full context, when it matters.",
+    body: "Hands high stakes calls to a human agent, with the full context, when it matters.",
     bg: "/backgrounds/usecase-9.webp",
   },
 ];
@@ -232,7 +232,7 @@ export default function AiVoiceAgentPage() {
               </h2>
               <p className="max-w-md text-base leading-relaxed text-content-secondary">
                 Clara understands customer intent, understands conversation context, and analyzes priority-based
-                escalation workflows. It resolves routine queries automatically, while high-stakes or complex
+                escalation workflows. It resolves routine queries automatically, while high stakes or complex
                 conversations are routed to a human for handoff.
               </p>
             </div>

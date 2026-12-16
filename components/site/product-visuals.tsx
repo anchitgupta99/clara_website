@@ -84,7 +84,7 @@ const BRANCHES = [
   {
     tone: "human",
     icon: "support_agent",
-    tag: "High-stakes or complex",
+    tag: "High stakes or complex",
     title: "Warm transfer to a human agent",
     items: ["Routed to the right team", "Full context passed via agent assist", "Customer never repeats themselves"],
   },

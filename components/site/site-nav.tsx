@@ -20,39 +20,45 @@ export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <header className="dark fixed inset-x-0 top-0 z-50 bg-surface-background/90 backdrop-blur-md">
-      <nav className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-[72px]">
+    <header className="fixed inset-x-0 top-0 z-50 bg-surface-background/80 backdrop-blur-md">
+      <nav className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-[72px]">
         <a href="/" aria-label="Clara home">
-          <Image src="/logos/on_dark.svg" alt="Clara" width={102} height={30} priority />
+          <Image src="/logos/on_light.svg" alt="Clara" width={102} height={30} priority />
         </a>
 
-        <ul className="hidden items-center gap-8 lg:gap-10 md:flex">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                aria-current={link.href === pathname ? "page" : undefined}
-                className={`text-[15px] transition-colors hover:text-content-primary ${
-                  link.href === pathname ? "font-medium text-content-primary" : "text-content-secondary"
-                }`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+        {/* Pill menu, centred on the page like the hero below it */}
+        <ul className="absolute left-1/2 top-1/2 hidden h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full bg-surface-background p-1 shadow-[inset_0_0_0_1px_var(--color-brand-90),0_1px_2px_rgba(27,27,60,0.04)] lg:flex">
+          {LINKS.map((link) => {
+            const active = link.href === pathname;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium tracking-[-0.01em] transition-colors lg:px-4 ${
+                    active
+                      ? "bg-white text-content-primary shadow-[0_1px_2px_rgba(27,27,60,0.08),0_4px_10px_-4px_rgba(27,27,60,0.12)]"
+                      : "text-content-secondary hover:bg-brand-95 hover:text-content-primary"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <a
           href="#contact"
-          className="hidden items-center gap-2 text-sm font-medium uppercase tracking-wide text-content-primary md:inline-flex"
+          className="group hidden h-11 items-center gap-2 rounded-full bg-neutral-10 pl-5 pr-4 text-sm font-medium tracking-[-0.01em] text-white shadow-[0_10px_24px_-12px_rgba(27,27,60,0.6)] transition-colors hover:bg-brand-15 lg:inline-flex"
         >
           Talk to Clara
-          <Icon name="arrow_forward" size={18} />
+          <Icon name="north_east" size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
 
         <button
           type="button"
-          className="text-content-primary md:hidden"
+          className="text-content-primary lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -62,7 +68,7 @@ export function SiteNav() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-1 border-t border-border-subdued px-6 pb-6 pt-2 md:hidden">
+        <ul className="flex flex-col gap-1 border-t border-border-subdued px-6 pb-6 pt-2 lg:hidden">
           {[...LINKS, { label: "Talk to Clara", href: "#contact" }].map((link) => (
             <li key={link.label}>
               <a

@@ -4,7 +4,8 @@ import { Faq, type FaqItem } from "@/components/site/faq";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 import { SolutionTabs, type Capability } from "@/components/site/solution-tabs";
-import { ArrowButton, Pill, container, h2 } from "@/components/site/ui";
+import { Pill, container, h2 } from "@/components/site/ui";
+import { OrbitHero } from "@/components/ui/orbit-hero";
 
 /* ---------------------------------------------------------------------------
    Content
@@ -49,9 +50,9 @@ const PROBLEMS: { icon: string; title: string; body: string[] }[] = [
   },
   {
     icon: "phone_missed",
-    title: "Follow-ups get delayed, high-stakes conversations get missed",
+    title: "Follow-ups get delayed, high stakes conversations get missed",
     body: [
-      "Amid routine conversations, outbound follow-up calls get forgotten or delayed. Even high-stakes conversations can be missed.",
+      "Amid routine conversations, outbound follow-up calls get forgotten or delayed. Even high stakes conversations can be missed.",
     ],
   },
   {
@@ -75,9 +76,9 @@ const CAPABILITIES: Capability[] = [
     eyebrow: "Ops Efficiency",
     title: "Scale your operations, not your headcount",
     icon: "groups",
-    chips: ["Repeatable interactions", "Routine tasks handled", "Focus on high-stakes calls"],
+    chips: ["Repeatable interactions", "Routine tasks handled", "Focus on high stakes calls"],
     body: [
-      "Your customer interactions grow while your headcount isn’t surging. Clara, a voice agent for BFSI, enterprises, automobile, etc., enables repeatable customer interactions and routine tasks. Your operations team can manage more work while focusing on high-stakes conversations, thus driving outcomes.",
+      "Your customer interactions grow while your headcount isn’t surging. Clara, a voice agent for BFSI, enterprises, automobile, etc., enables repeatable customer interactions and routine tasks. Your operations team can manage more work while focusing on high stakes conversations, thus driving outcomes.",
     ],
   },
   {
@@ -101,7 +102,7 @@ const CAPABILITIES: Capability[] = [
     ],
   },
   {
-    eyebrow: "Action-based Voice AI",
+    eyebrow: "Action based Voice AI",
     title: "Conversational agents for business that get the work done",
     icon: "bolt",
     chips: ["Booking managed", "Follow-up scheduled", "CRM & database updated"],
@@ -280,7 +281,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "When should an AI voice agent transfer a call to a human agent?",
-    a: "An AI voice agent should transfer calls when a caller requests a human, becomes angry, is in distress, raises a complex query, fails verification, or there is a high-stakes conversation. A warm transfer via priority-based escalation by an AI voice agent like Clara carries the customer context to the human agent via agent assist.",
+    a: "An AI voice agent should transfer calls when a caller requests a human, becomes angry, is in distress, raises a complex query, fails verification, or there is a high stakes conversation. A warm transfer via priority-based escalation by an AI voice agent like Clara carries the customer context to the human agent via agent assist.",
   },
   {
     q: "Can an AI voice agent make calls from Indian 1400 or 1600 series numbers?",
@@ -308,46 +309,11 @@ export default function Home() {
 
       <main>
         {/* 1 · Above the fold */}
-        <section className="clara-hero-bg relative overflow-hidden pt-20">
-          <div className={`${container} dark relative pb-32 pt-24 sm:pt-28 lg:pb-52`}>
-            <div className="flex flex-col-reverse gap-10 lg:flex-row lg:items-start lg:justify-between">
-              <div className="max-w-4xl">
-                <h1 className="text-[44px] font-bold leading-[1.08] tracking-[-0.02em] text-content-primary sm:text-6xl lg:text-[76px]">
-                  Action-based Voice AI agents for high-stakes conversations
-                </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-content-primary">
-                  Our voice AI for customer queries helps teams manage customer conversations at scale. The business
-                  voice agent understands requests, fetches information, and takes action across connected business
-                  systems. So, teams can focus more on productive tasks and manage complex workflows.
-                </p>
-                <div className="mt-10">
-                  <ArrowButton href="#contact" label="Talk to Clara" />
-                </div>
-              </div>
-
-              <div className="flex flex-col items-start gap-2 lg:items-end lg:pt-4">
-                <div className="flex -space-x-2">
-                  {[
-                    { icon: "headset_mic", bg: "bg-brand-25" },
-                    { icon: "call", bg: "bg-brand-secondary-50" },
-                    { icon: "graphic_eq", bg: "bg-brand-15" },
-                    { icon: "support_agent", bg: "bg-brand-secondary-30" },
-                  ].map((b) => (
-                    <span
-                      key={b.icon}
-                      className={`flex size-10 items-center justify-center rounded-full ring-2 ring-surface-background ${b.bg}`}
-                    >
-                      <Icon name={b.icon} size={18} className="text-content-brand" />
-                    </span>
-                  ))}
-                </div>
-                <p className="text-[15px] text-content-primary">Inbound &amp; outbound, 24/7</p>
-              </div>
-            </div>
-          </div>
+        <section className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_55%_at_50%_70%,var(--color-brand-95),transparent_70%)] pt-20">
+          <OrbitHero />
 
           {/* 2 · Client logo slider */}
-          <div className="relative pb-24">
+          <div className="relative pb-24 pt-12 lg:pt-20">
             <p className="mb-6 text-center text-sm font-medium uppercase tracking-[0.18em] text-content-secondary">
               Trusted by teams at
             </p>
@@ -376,8 +342,7 @@ export default function Home() {
 
         {/* 3 · Problem */}
         <section className={`${container} py-20 lg:py-28`}>
-          <Pill icon="report">The challenge</Pill>
-          <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 className={`${h2} max-w-2xl`}>
               Your team is capable.
               <br />
@@ -431,7 +396,7 @@ export default function Home() {
         <section id="product" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
           <Pill icon="widgets">Product</Pill>
           <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className={`${h2} max-w-2xl`}>Clara: The agentic AI for high-stakes conversations</h2>
+            <h2 className={`${h2} max-w-2xl`}>Clara: The agentic AI for high stakes conversations</h2>
             <a
               href="#contact"
               className="inline-flex shrink-0 items-center gap-2 text-sm font-medium uppercase text-content-brand underline-offset-4 hover:underline"

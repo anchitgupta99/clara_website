@@ -64,7 +64,7 @@ export function SiteFooter({
             <div>
               <Image src="/logos/on_dark.svg" alt="Clara" width={102} height={30} />
               <p className="mt-6 max-w-xs text-lg font-medium leading-snug">
-                Action-based Voice AI agents for high-stakes conversations.
+                Action based Voice AI agents for high stakes conversations.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
