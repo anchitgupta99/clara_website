@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/icon";
 import { Faq, type FaqItem } from "@/components/site/faq";
+import { ProblemShowcase, type Problem } from "@/components/site/problem-showcase";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
 import { SolutionTabs, type Capability } from "@/components/site/solution-tabs";
@@ -26,7 +27,8 @@ const CLIENTS: { name: string; logo?: string }[] = [
   { name: "Client Eight" },
 ];
 
-const PROBLEMS: { icon: string; title: string; body: string[] }[] = [
+/* Shown as tabs in the showcase, which has one scene per problem in this order. */
+const PROBLEMS: Problem[] = [
   {
     icon: "trending_up",
     title: "Call volumes keep surging; your team does not.",
@@ -341,40 +343,21 @@ export default function Home() {
         </section>
 
         {/* 3 · Problem */}
-        <section className={`${container} py-20 lg:py-28`}>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className={`${h2} max-w-2xl`}>
+        <section id="problem" className="scroll-mt-20 pt-20 lg:pt-28">
+          <div className={`${container} mb-14 flex flex-col gap-6 lg:mb-20 lg:flex-row lg:items-end lg:justify-between`}>
+            <h2 className={`${h2} max-w-3xl`}>
               Your team is capable.
               <br />
-              Your workload is relentless.
+              <span className="bg-linear-to-r from-brand-15 to-brand-25 bg-clip-text text-transparent">
+                Your workload is relentless.
+              </span>
             </h2>
-            <div className="max-w-md text-content-secondary lg:text-right">
-              <p>
-                Every customer interaction leads to more work. It brings in bookings, updates, follow-ups, and tasks
-                that someone has to complete.
-              </p>
-              <p className="mt-2 font-medium text-content-primary">Your team is expected to handle it all.</p>
-            </div>
+            <p className="max-w-md text-content-secondary">
+              Every customer interaction leads to more work. It brings in bookings, updates, follow-ups, and tasks that
+              someone has to complete.
+            </p>
           </div>
-
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PROBLEMS.map((p, i) => (
-              <article key={p.title} className="flex flex-col rounded-3xl bg-surface-secondary p-7">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-2xl bg-surface-primary shadow-sm">
-                    <Icon name={p.icon} size={24} className="text-brand-25" />
-                  </span>
-                  <span className="text-sm font-medium text-content-secondary">0{i + 1}</span>
-                </div>
-                <h3 className="mt-8 text-xl font-medium leading-snug tracking-tight text-content-primary">{p.title}</h3>
-                {p.body.map((b) => (
-                  <p key={b} className="mt-3 text-[15px] leading-relaxed text-content-secondary">
-                    {b}
-                  </p>
-                ))}
-              </article>
-            ))}
-          </div>
+          <ProblemShowcase items={PROBLEMS} note="Your team is expected to handle it all." />
         </section>
 
         {/* 4 · Solution */}
