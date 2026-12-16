@@ -1,0 +1,18 @@
+/* Each captured section is wrapped in .section-root.<folder>-root and its
+   stylesheet is scoped to that wrapper with @scope. isolation keeps layers
+   with a negative z-index above the wrapper's own background. */
+.section-root {
+  isolation: isolate;
+}
+
+/* The hero holds the fixed site header: lift its stacking context above
+   the sections that follow so the header and its menus stay on top. */
+.hero-root {
+  position: relative;
+  z-index: 100;
+}
+
+html,
+body {
+  margin: 0;
+}

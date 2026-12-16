@@ -1,0 +1,74 @@
+{
+ "groups": [
+  {
+   "title": "Product",
+   "links": [
+    {
+     "text": "AI Voice Agent",
+     "href": "/ai-voice-agent"
+    },
+    {
+     "text": "Inbound Voice AI",
+     "href": "#product"
+    },
+    {
+     "text": "Outbound Voice Agent",
+     "href": "#product"
+    },
+    {
+     "text": "Conversational IVR",
+     "href": "#product"
+    },
+    {
+     "text": "Smart Integration",
+     "href": "#product"
+    }
+   ]
+  },
+  {
+   "title": "Company",
+   "links": [
+    {
+     "text": "About",
+     "href": "#"
+    },
+    {
+     "text": "Careers",
+     "href": "#"
+    },
+    {
+     "text": "Contact",
+     "href": "#contact"
+    }
+   ]
+  },
+  {
+   "title": "Resources",
+   "links": [
+    {
+     "text": "FAQ",
+     "href": "#faq"
+    },
+    {
+     "text": "Blog",
+     "href": "#"
+    },
+    {
+     "text": "Privacy",
+     "href": "#"
+    },
+    {
+     "text": "Terms",
+     "href": "#"
+    }
+   ]
+  }
+ ],
+ "tiles": [
+  "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width: calc(45px); height: calc(45px); margin: calc(-0.5px); padding: calc(2px); border-radius: calc(12.5px); border: calc(0.5px) solid transparent; background: linear-gradient(rgb(207, 234, 203) 0%, rgb(29, 127, 17) 43.147%, rgb(207, 234, 203) 100%) padding-box padding-box, linear-gradient(rgb(72, 179, 57), rgb(175, 220, 169)) border-box border-box; box-shadow: rgba(28, 161, 9, 0.6) 0px calc(13px) calc(16px) calc(0px);\"><span class=\"flex size-full items-center justify-center text-white\" style=\"border-radius: calc(10px); background: linear-gradient(rgba(175, 220, 169, 0.9) 0%, rgba(28, 161, 9, 0.9) 100%);\"><span class=\"block\" style=\"width: calc(16px); height: calc(16px);\"><span class=\"material-symbols-rounded\" style=\"font-size:16px;line-height:16px;display:block\">call</span></span></span></span>",
+  "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width: calc(45px); height: calc(45px); margin: calc(-0.5px); padding: calc(2px); border-radius: calc(12.5px); border: calc(0.5px) solid transparent; background: linear-gradient(rgb(214, 226, 254) 0%, rgb(48, 84, 211) 43.147%, rgb(214, 226, 254) 100%) padding-box padding-box, linear-gradient(rgb(94, 131, 255), rgb(183, 203, 254)) border-box border-box; box-shadow: rgba(58, 101, 253, 0.6) 0px calc(13px) calc(16px) calc(0px);\"><span class=\"flex size-full items-center justify-center text-white\" style=\"border-radius: calc(10px); background: linear-gradient(rgba(183, 203, 254, 0.9) 0%, rgba(58, 101, 253, 0.9) 100%);\"><span class=\"block\" style=\"width: calc(16px); height: calc(16px);\"><span class=\"material-symbols-rounded\" style=\"font-size:16px;line-height:16px;display:block\">graphic_eq</span></span></span></span>",
+  "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width: calc(45px); height: calc(45px); margin: calc(-0.5px); padding: calc(2px); border-radius: calc(12.5px); border: calc(0.5px) solid transparent; background: linear-gradient(rgb(249, 228, 173) 0%, rgb(189, 130, 12) 43.147%, rgb(249, 228, 173) 100%) padding-box padding-box, linear-gradient(rgb(238, 163, 23), rgb(255, 213, 126)) border-box border-box; box-shadow: rgba(189, 130, 12, 0.6) 0px calc(13px) calc(16px) calc(0px);\"><span class=\"flex size-full items-center justify-center text-white\" style=\"border-radius: calc(10px); background: linear-gradient(rgba(249, 228, 173, 0.9) 0%, rgba(238, 163, 23, 0.9) 100%);\"><span class=\"block\" style=\"width: calc(16px); height: calc(16px);\"><span class=\"material-symbols-rounded\" style=\"font-size:16px;line-height:16px;display:block\">event_available</span></span></span></span>",
+  "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width: calc(45px); height: calc(45px); margin: calc(-0.5px); padding: calc(2px); border-radius: calc(12.5px); border: calc(0.5px) solid transparent; background: linear-gradient(rgb(252, 212, 230) 0%, rgb(176, 8, 115) 43.147%, rgb(252, 212, 230) 100%) padding-box padding-box, linear-gradient(rgb(224, 81, 163), rgb(252, 182, 214)) border-box border-box; box-shadow: rgba(217, 44, 146, 0.6) 0px calc(13px) calc(16px) calc(-6px);\"><span class=\"flex size-full items-center justify-center text-white\" style=\"border-radius: calc(10px); background: linear-gradient(rgba(252, 182, 214, 0.9) 0%, rgba(217, 44, 146, 0.9) 100%);\"><span class=\"block\" style=\"width: calc(16px); height: calc(16px);\"><span class=\"material-symbols-rounded\" style=\"font-size:16px;line-height:16px;display:block\">support_agent</span></span></span></span>"
+ ],
+ "tagline": "Action-based Voice AI agents for high-stakes conversations."
+}
