@@ -3,6 +3,7 @@
  * needs no screenshots. Sample conversations are illustrative.
  */
 import { Icon } from "@/components/icon";
+import { meshStyle } from "@/components/site/ui";
 import { Waveform } from "@/components/site/visuals";
 
 const glass = "rounded-2xl border border-border-subdued bg-surface-overlay backdrop-blur";
@@ -245,7 +246,10 @@ export function IntentTranscript() {
         })}
       </div>
 
-      <div className="dark flex flex-col gap-6 bg-surface-background bg-[url(/backgrounds/panel-mesh.webp)] bg-cover bg-center p-6 text-content-primary sm:p-8">
+      <div
+        className="clara-mesh dark flex flex-col gap-6 bg-surface-background p-6 text-content-primary sm:p-8"
+        style={meshStyle("/backgrounds/panel-mesh.webp", { ratio: "6 / 5", size: "150%", y: "35%" })}
+      >
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-brand-50">Intent understood</p>
           <ul className="mt-3 flex flex-col gap-2">
@@ -305,7 +309,10 @@ export function IvrVsClara() {
         </p>
       </div>
 
-      <div className="dark flex flex-col rounded-3xl bg-surface-background bg-[url(/backgrounds/card-mesh.webp)] bg-cover bg-center p-7 text-content-primary">
+      <div
+        className="clara-mesh dark flex flex-col rounded-3xl bg-surface-background p-7 text-content-primary"
+        style={meshStyle("/backgrounds/card-mesh.webp", { ratio: "9 / 7", size: "70%" })}
+      >
         <p className="flex items-center gap-2 text-sm font-medium text-brand-50">
           <Icon name="graphic_eq" size={18} />
           Clara, conversational AI voicebot
@@ -356,7 +363,8 @@ export function IntegrationHub() {
   return (
     <figure
       aria-label="Clara at the centre, connected to Salesforce, Zoho CRM, LeadSquared and other CRMs on one side, and to cloud telephony, a dialer, APIs and business workflows on the other."
-      className="dark relative overflow-hidden rounded-[28px] bg-surface-background bg-[url(/backgrounds/panel-mesh.webp)] bg-cover bg-center p-6 text-content-primary sm:p-10"
+      className="clara-mesh dark rounded-[28px] bg-surface-background p-6 text-content-primary sm:p-10"
+      style={meshStyle("/backgrounds/panel-mesh.webp", { ratio: "6 / 5", size: "55%", mobileSize: "200%", y: "45%" })}
     >
       <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-0">
         {HUB_SIDES.map((side, s) => (

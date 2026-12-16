@@ -40,3 +40,27 @@ export function ArrowButton({
     </a>
   );
 }
+
+/**
+ * Style for a `clara-mesh` element: which art to draw, its aspect ratio, and
+ * how wide to draw it relative to the box (smaller = more zoomed out).
+ */
+export function meshStyle(
+  src: string,
+  {
+    ratio = "1",
+    size = "60%",
+    mobileSize,
+    x,
+    y,
+  }: { ratio?: string; size?: string; /** Width below 768px. */ mobileSize?: string; x?: string; y?: string } = {},
+): React.CSSProperties {
+  return {
+    "--mesh": `url(${src})`,
+    "--mesh-ratio": ratio,
+    "--mesh-size": size,
+    ...(mobileSize ? { "--mesh-size-mobile": mobileSize } : {}),
+    ...(x ? { "--mesh-x": x } : {}),
+    ...(y ? { "--mesh-y": y } : {}),
+  } as React.CSSProperties;
+}

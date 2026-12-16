@@ -858,3 +858,39 @@
     animation: none;
   }
 }
+
+/*
+ * Mesh art drawn smaller than its box ("zoomed out"), so the whole wave shows
+ * and the grain stays fine. The art sits on a ::before layer sized to
+ * --mesh-size of the box width, and its edges fade out with a radial mask, so
+ * the element's own background colour fills the rest without a visible seam.
+ *
+ *   style={{ "--mesh": "url(/backgrounds/panel-mesh.webp)", "--mesh-ratio": "6 / 5" }}
+ */
+@utility clara-mesh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: var(--mesh-x, 50%);
+    top: var(--mesh-y, 50%);
+    width: var(--mesh-size, 60%);
+    aspect-ratio: var(--mesh-ratio, 1);
+    translate: -50% -50%;
+    pointer-events: none;
+    background-image: var(--mesh);
+    background-size: 100% 100%;
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  }
+
+  /* Tall, narrow boxes on phones: draw the art larger so it still reads. */
+  @media (width < 48rem) {
+    &::before {
+      width: var(--mesh-size-mobile, var(--mesh-size, 60%));
+    }
+  }
+}

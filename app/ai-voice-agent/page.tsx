@@ -9,7 +9,7 @@ import {
 } from "@/components/site/product-visuals";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
-import { ArrowButton, Pill, container, h2 } from "@/components/site/ui";
+import { ArrowButton, Pill, container, h2, meshStyle } from "@/components/site/ui";
 
 /* ---------------------------------------------------------------------------
    Links: set these before launch
@@ -224,7 +224,10 @@ export default function AiVoiceAgentPage() {
 
         {/* 2 · Priority-based escalation */}
         <section id="escalation" className="scroll-mt-20 px-3 sm:px-6">
-          <div className="dark mx-auto max-w-[1400px] rounded-[28px] bg-surface-background bg-[url(/backgrounds/panel-mesh.webp)] bg-cover bg-center px-6 py-14 text-content-primary sm:px-12 lg:px-16 lg:py-20">
+          <div
+            className="clara-mesh dark mx-auto max-w-[1400px] rounded-[28px] bg-surface-background px-6 py-14 text-content-primary sm:px-12 lg:px-16 lg:py-20"
+            style={meshStyle("/backgrounds/panel-mesh.webp", { ratio: "6 / 5", size: "62%", mobileSize: "200%", x: "58%" })}
+          >
             <Pill icon="call_split">Voicebot with live agent handoff</Pill>
             <div className="mb-14 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <h2 className={`${h2} max-w-2xl`}>
@@ -327,8 +330,8 @@ export default function AiVoiceAgentPage() {
               {OUTCOMES.map((o) => (
                 <li
                   key={o.title}
-                  className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl bg-cover bg-center p-6"
-                  style={{ backgroundImage: `url(${o.bg})` }}
+                  className="clara-mesh group flex min-h-[260px] flex-col justify-end rounded-2xl bg-surface-secondary p-6"
+                  style={meshStyle(o.bg, { size: "78%", y: "38%" })}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-surface-background via-surface-background/70 to-transparent" />
                   <div className="relative">
