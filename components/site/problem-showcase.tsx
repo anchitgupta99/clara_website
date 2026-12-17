@@ -23,6 +23,11 @@ export type Problem = { icon: string; title: string; body: string[] };
 const DURATION = 9000;
 const TICK = 200;
 const MASKED = "+91 ••••• •••••";
+/** Initials of the human team, drawn as avatars. */
+const TEAM = ["PS", "RK", "AM", "NV", "SJ"];
+/** Donut radius and circumference, in the donut's 100×100 viewBox. */
+const R = 38;
+const C = 2 * Math.PI * R;
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -38,7 +43,12 @@ function Wave({ bars, className }: { bars: number; className?: string }) {
 
 type Tone = "idle" | "live" | "warn" | "bad";
 function Status({ tone, children }: { tone: Tone; children: React.ReactNode }) {
-  return <span className={cx(s.status, s[tone])}>{children}</span>;
+  return (
+    <span className={cx(s.status, s[tone])}>
+      <i />
+      {children}
+    </span>
+  );
 }
 
 /* ---------------------------------------------------------------------------
@@ -55,7 +65,7 @@ function SurgeScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="call" size={18} />
+            <Icon name="call" size={14} />
             Waiting in the queue
           </h4>
           {queue.map((q, i) => {
@@ -75,7 +85,7 @@ function SurgeScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="trending_up" size={18} />
+            <Icon name="trending_up" size={14} />
             Calls coming in
           </h4>
           <div className={s.chart}>
@@ -87,14 +97,12 @@ function SurgeScene({ t }: SceneProps) {
         </div>
         <div className={cx(s.card, s.tint, s.wide)}>
           <h4>
-            <Icon name="groups" size={18} />
+            <Icon name="groups" size={14} />
             Your team
           </h4>
           <div className={s.people}>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i}>
-                <Icon name="headset_mic" size={18} />
-              </span>
+            {TEAM.map((n) => (
+              <span key={n}>{n}</span>
             ))}
             <Status tone="warn">All on calls</Status>
           </div>
@@ -113,12 +121,20 @@ function RepetitiveScene({ t }: SceneProps) {
     ["“What are your branch hours?”", true],
     ["“I’d like to discuss a new policy.”", false],
   ];
+  /* [question, how often by the end of the scene] */
+  const asked: [string, number][] = [
+    ["Branch hours", 42],
+    ["Booking status", 31],
+    ["Payment due date", 24],
+  ];
+  /** Share of the day spent on routine questions; climbs as the scene plays. */
+  const routine = Math.min(82, 46 + t / 190);
   return (
     <div className={s.scene}>
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="repeat" size={18} />
+            <Icon name="repeat" size={14} />
             Today’s calls
           </h4>
           {calls.map(([q, routine], i) => (
@@ -134,28 +150,73 @@ function RepetitiveScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="hourglass_top" size={18} />
+            <Icon name="donut_large" size={14} />
             Where the day goes
           </h4>
-          <div className={s.meter}>
-            <small>Routine questions</small>
-            <div>
-              <i style={{ width: `${Math.min(88, 20 + t / 90)}%` }} />
+          <div className={s.mix}>
+            <svg viewBox="0 0 100 100" className={s.donut}>
+              <circle cx="50" cy="50" r={R} className={s.track} />
+              <circle
+                cx="50"
+                cy="50"
+                r={R}
+                className={s.slice}
+                strokeDasharray={`${(routine / 100) * C} ${C}`}
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r={R}
+                className={cx(s.slice, s.value)}
+                strokeDasharray={`${((100 - routine) / 100) * C - 1.5} ${C}`}
+                strokeDashoffset={-(routine / 100) * C - 0.75}
+              />
+            </svg>
+            <div className={s.donutLabel}>
+              <b>{Math.round(routine)}%</b>
+              <small>Routine</small>
             </div>
-          </div>
-          <div className={s.meter}>
-            <small>Conversations that drive value</small>
-            <div>
-              <i className={s.low} style={{ width: `${Math.max(12, 60 - t / 130)}%` }} />
-            </div>
+            <ul className={s.legend}>
+              <li>
+                <i />
+                <span>Routine questions</span>
+                <b>{Math.round(routine)}%</b>
+              </li>
+              <li>
+                <i className={s.value} />
+                <span>Conversations that drive value</span>
+                <b>{100 - Math.round(routine)}%</b>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className={cx(s.card, s.tint, s.wide, s.reveal, t > 5500 && s.on)}>
+        <div className={s.card}>
           <h4>
-            <Icon name="star" size={18} />
-            High-value caller
+            <Icon name="leaderboard" size={14} />
+            Asked again and again
           </h4>
-          <p>Wants to discuss a new policy. Everyone is busy answering routine questions.</p>
+          {asked.map(([q, max], i) => {
+            const n = Math.round(max * Math.min(1, 0.25 + t / 7000));
+            return (
+              <div key={q} className={s.hbar}>
+                <small>{q}</small>
+                <div>
+                  <i className={s[`h${i}`]} style={{ width: `${(n / 48) * 100}%` }} />
+                </div>
+                <b>×{n}</b>
+              </div>
+            );
+          })}
+        </div>
+        <div className={cx(s.card, s.tint, s.wide, s.caller, s.reveal, t > 5500 && s.on)}>
+          <span className={s.avatar}>
+            <Icon name="star" size={16} />
+          </span>
+          <span>
+            <b>High-value caller waiting</b>
+            <small>Wants to discuss a new policy</small>
+          </span>
+          <Status tone="bad">On hold</Status>
         </div>
       </div>
     </div>
@@ -191,7 +252,7 @@ function ScatteredScene({ t }: SceneProps) {
       </div>
       <div className={cx(s.card, s.tint, s.wide)}>
         <h4>
-          <Icon name="content_paste" size={18} />
+          <Icon name="content_paste" size={14} />
           Putting it together by hand
         </h4>
         <div className={s.chips}>
@@ -213,7 +274,7 @@ function FollowUpScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="event" size={18} />
+            <Icon name="event" size={14} />
             Follow-ups due today
           </h4>
           {rows.map((r, i) => {
@@ -249,7 +310,7 @@ function FollowUpScene({ t }: SceneProps) {
         </div>
         <div className={cx(s.card, s.tint, s.wide, s.reveal, t > 5600 && s.on)}>
           <h4>
-            <Icon name="voicemail" size={18} />
+            <Icon name="voicemail" size={14} />
             Left a voicemail
           </h4>
           <p>“I wanted to talk before I cancel my policy. Please call me back.”</p>
@@ -271,7 +332,7 @@ function AfterHoursScene({ t }: SceneProps) {
     <div className={cx(s.scene, s.stack)}>
       <div className={s.card}>
         <h4>
-          <Icon name="schedule" size={18} />
+          <Icon name="schedule" size={14} />
           One day of customer calls
         </h4>
         <div className={s.day}>
@@ -288,7 +349,7 @@ function AfterHoursScene({ t }: SceneProps) {
       </div>
       <div className={s.card}>
         <h4>
-          <Icon name="bedtime" size={18} />
+          <Icon name="bedtime" size={14} />
           Outside business hours
         </h4>
         {calls.map(([h, label, why], i) => (
@@ -320,7 +381,7 @@ function ScalingScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="public" size={18} />
+            <Icon name="public" size={14} />
             Markets you serve
           </h4>
           {markets.map(([m, note], i) => (
@@ -337,7 +398,7 @@ function ScalingScene({ t }: SceneProps) {
       <div className={s.col}>
         <div className={s.card}>
           <h4>
-            <Icon name="stacked_bar_chart" size={18} />
+            <Icon name="stacked_bar_chart" size={14} />
             Workload per market added
           </h4>
           <div className={s.chart}>
@@ -348,14 +409,12 @@ function ScalingScene({ t }: SceneProps) {
         </div>
         <div className={cx(s.card, s.tint, s.wide)}>
           <h4>
-            <Icon name="groups" size={18} />
+            <Icon name="groups" size={14} />
             Same team
           </h4>
           <div className={s.people}>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i}>
-                <Icon name="person" size={18} />
-              </span>
+            {TEAM.map((n) => (
+              <span key={n}>{n}</span>
             ))}
             <Status tone="warn">Stretched</Status>
           </div>

@@ -15,7 +15,7 @@ export type Capability = {
 /**
  * Sideways row of capability cards for a dark panel. It is a native scroller
  * (swipe, trackpad, keyboard) with arrow buttons and mouse dragging on top.
- * `gutter` is the padding that lines the first card up with the heading; the
+ * `gutter` is the padding (and scroll padding) that lines the first card up with the heading; the
  * row itself runs to the panel's edges.
  */
 export function CapabilityRail({ items, gutter }: { items: Capability[]; gutter: string }) {
@@ -71,23 +71,6 @@ export function CapabilityRail({ items, gutter }: { items: Capability[]; gutter:
     <div>
       <CapabilityArtDefs />
 
-      <div className={`${gutter} mb-6 flex items-center justify-between gap-6`}>
-        <span aria-hidden="true" className="h-0.5 w-full max-w-60 overflow-hidden rounded-full bg-border-secondary">
-          <span
-            className="block h-full origin-left rounded-full bg-linear-to-r from-brand-25 to-brand-50"
-            style={{ transform: `scaleX(${0.15 + 0.85 * progress})` }}
-          />
-        </span>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Previous cards" className={arrow} disabled={progress <= 0.005} onClick={() => step(-1)}>
-            <Icon name="arrow_back" size={20} />
-          </button>
-          <button type="button" aria-label="Next cards" className={arrow} disabled={progress >= 0.995} onClick={() => step(1)}>
-            <Icon name="arrow_forward" size={20} />
-          </button>
-        </div>
-      </div>
-
       <ul
         ref={rail}
         tabIndex={0}
@@ -99,7 +82,7 @@ export function CapabilityRail({ items, gutter }: { items: Capability[]; gutter:
         onPointerCancel={endDrag}
         onPointerLeave={() => !dragging && endDrag()}
         className={`${gutter} relative flex gap-4 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-          dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory scroll-px-6 sm:scroll-px-12 lg:cursor-grab lg:scroll-px-16"
+          dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory lg:cursor-grab"
         }`}
       >
         {items.map((c) => (
@@ -123,6 +106,23 @@ export function CapabilityRail({ items, gutter }: { items: Capability[]; gutter:
           </li>
         ))}
       </ul>
+
+      <div className={`${gutter} mt-8 flex items-center justify-between gap-6`}>
+        <span aria-hidden="true" className="h-0.5 w-full max-w-60 overflow-hidden rounded-full bg-border-secondary">
+          <span
+            className="block h-full origin-left rounded-full bg-linear-to-r from-brand-25 to-brand-50"
+            style={{ transform: `scaleX(${0.15 + 0.85 * progress})` }}
+          />
+        </span>
+        <div className="flex gap-2">
+          <button type="button" aria-label="Previous cards" className={arrow} disabled={progress <= 0.005} onClick={() => step(-1)}>
+            <Icon name="arrow_back" size={20} />
+          </button>
+          <button type="button" aria-label="Next cards" className={arrow} disabled={progress >= 0.995} onClick={() => step(1)}>
+            <Icon name="arrow_forward" size={20} />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

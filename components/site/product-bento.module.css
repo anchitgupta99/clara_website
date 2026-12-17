@@ -1,0 +1,112 @@
+/* Styles for product-bento.tsx. Colours come from app/theme.css. */
+
+/* Icons take their size from the artwork; doubled to beat the font's own 24px. */
+.sym.sym { font-size: inherit; line-height: 1; display: inline-block; vertical-align: middle; }
+
+/* --- Grid and card shell ------------------------------------------------- */
+
+.cards { display: grid; gap: 12px; font-weight: 500; --s: 0.46; --s-narrow: 0.9; --art: 250px; --art-wide: 130px; }
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--art) + 12px) 20px 20px;
+  border-radius: 20px;
+}
+.card:hover, .card:focus-visible { z-index: 2; outline: none; }
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-card-value);
+  transition: inset 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.8s;
+}
+.card:hover .surface, .card:focus-visible .surface { inset: -6px -3px; box-shadow: 0 12px 24px -8px rgb(27 27 60 / 0.16); }
+.card:focus-visible .surface { outline: 2px solid var(--color-brand-25); outline-offset: 2px; }
+.ring {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(350px circle at var(--mx, -600px) var(--my, 0), var(--color-brand-30) 40%, var(--color-brand-80) 80%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.4s;
+}
+.card:hover .ring { opacity: 1; }
+
+.caption { position: relative; width: 100%; max-width: 620px; }
+.caption h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--content-primary); font-size: 18px; line-height: 26px; letter-spacing: -0.3px; }
+.caption p { color: var(--content-secondary); font-size: 15px; font-weight: 400; line-height: 23px; }
+.card-icon { display: grid; flex-shrink: 0; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: var(--gradient-brand-fill); color: #fff; }
+.card-icon .sym { font-size: 17px; }
+
+.arrow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: none; /* phones: it would cover the drawing */
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--color-brand-95);
+  border-radius: 8px;
+  background: var(--color-brand-99);
+  color: var(--color-brand-25);
+  transition: background 0.3s, color 0.3s;
+}
+.arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.card:hover .arrow, .card:focus-visible .arrow { border-color: var(--color-brand-25); background: var(--color-brand-25); color: #fff; }
+
+/* Lead card: the brand purples, lighter at the top, dark enough for white text below. */
+.feature .surface {
+  border-color: transparent;
+  background:
+    radial-gradient(70% 45% at 85% 0%, var(--color-brand-40), transparent),
+    radial-gradient(60% 40% at 10% 8%, var(--color-brand-30), transparent),
+    linear-gradient(to bottom, var(--color-brand-25), var(--color-brand-20) 48%, var(--color-brand-15) 72%);
+}
+.feature .caption h3 { color: #fff; }
+.feature .caption p { color: var(--color-brand-95); }
+.feature .card-icon { background: rgb(255 255 255 / 0.16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
+
+/* --- Illustrations: fixed-size stages, scaled and centred in the card ----- */
+
+.art { line-height: normal; position: absolute; top: 0; left: 0; right: 0; height: var(--art); overflow: hidden; border-radius: 20px 20px 0 0; pointer-events: none; }
+.stage { position: absolute; top: 0; left: 50%; width: 352px; height: 264px; transform: translateX(-50%) scale(var(--s-narrow)); transform-origin: top center; }
+.wide { --art: var(--art-wide); }
+.wide .stage { width: 716px; transform: translateX(-50%) scale(var(--s)); }
+
+/* Screens from the real Clara app sit on the stage, inset from its edges and
+   cropped by the bottom of the art area. They lift a little on hover. */
+.ui-stage { box-sizing: border-box; padding: 24px 20px 0; font-weight: 400; text-align: left; color: #23223a; }
+.ui-stage > :first-child { transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1); }
+.card:hover .ui-stage > :first-child { transform: translateY(-6px); }
+.art-fade { position: absolute; inset: 190px 0 -40px; background: linear-gradient(transparent, var(--surface-primary) 82%); pointer-events: none; }
+
+/* --- Sizes ---------------------------------------------------------------- */
+
+@media (min-width: 480px) { .cards { --s: 0.76; --s-narrow: 1; --art: 272px; --art-wide: 208px; } }
+/* Two columns: every card is full width except the middle pair. */
+@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); --s: 1; --art-wide: 264px; }
+  .wide, .feature { grid-column: span 2; }
+  .arrow { display: grid; }
+}
+/* Thirds: narrow + wide, then wide + narrow. */
+@media (min-width: 1280px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feature { grid-column: auto; }
+  .card { padding: calc(var(--art) + 16px) 24px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards *, .cards *::before, .cards *::after { animation: none !important; transition: none !important; }
+}

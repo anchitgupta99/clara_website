@@ -3,10 +3,13 @@ import { Icon } from "@/components/icon";
 import { CapabilityRail, type Capability } from "@/components/site/capability-rail";
 import { Faq, type FaqItem } from "@/components/site/faq";
 import { ProblemShowcase, type Problem } from "@/components/site/problem-showcase";
+import { ProductBento, type Product } from "@/components/site/product-bento";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
-import { Pill, container, h2 } from "@/components/site/ui";
+import { container, h2, insetContainer, insetGutter } from "@/components/site/ui";
 import { OrbitHero } from "@/components/ui/orbit-hero";
+import { ProcessStepper, type ProcessStep } from "@/components/ui/process-stepper";
+import { ScrollGradientReveal } from "@/components/ui/scroll-gradient-reveal";
 
 /* ---------------------------------------------------------------------------
    Content
@@ -76,33 +79,31 @@ const PROBLEMS: Problem[] = [
 const CAPABILITIES: Capability[] = [
   {
     eyebrow: "Ops Efficiency",
-    title: "Scale your operations, not your headcount",
+    title: "Scale Your Operations, Not Your Headcount",
     art: "ops",
     body: [
-      "Your customer interactions grow while your headcount isn’t surging. Clara, a voice agent for BFSI, enterprises, automobile, etc., enables repeatable customer interactions and routine tasks. Your operations team can manage more work while focusing on high stakes conversations, thus driving outcomes.",
+      "Your customer interactions grow while your headcount isn’t surging. Clara enables repeatable customer interactions and routine tasks. Your operations team can manage more work while focusing on high-stakes conversations, thus driving outcomes.",
     ],
   },
   {
     eyebrow: "Multi-Level Orchestration",
-    title: "Orchestrate every step, let work move forward",
+    title: "Orchestrate Every Step, Let Work Move Forward",
     art: "orchestration",
     body: [
       "Clara connects conversation with multi-level workflows and the actions needed to move them forward. This includes data retrieval, webhook triggering, and function calls for post-customer experience.",
-      "Built-in conversation guardrails keep every interaction aligned with business rules so automation remains controlled and achieves the intended outcomes.",
     ],
   },
   {
     eyebrow: "Omnichannel Support",
-    title: "One customer, every channel, one connected experience",
+    title: "One Customer, Every Channel, One Connected Experience",
     art: "channels",
     body: [
-      "Customers reach your enterprise through multiple channels. But teams shouldn’t have to start from scratch.",
       "Clara’s omnichannel capabilities bring customer interactions together in a unified system. This provides a connected experience while retaining the context of conversations.",
     ],
   },
   {
-    eyebrow: "Action based Voice AI",
-    title: "Conversational agents for business that get the work done",
+    eyebrow: "Action-based Voice AI",
+    title: "Conversational Agents For Business That Get The Work Done",
     art: "action",
     body: [
       "Clara does more than respond to customer queries. It triggers actions within defined workflows to help manage bookings, customer updates, and follow-ups, and updates the CRM and database. Thus, conversations lead to meaningful results.",
@@ -110,16 +111,15 @@ const CAPABILITIES: Capability[] = [
   },
   {
     eyebrow: "Global Reach & 24/7 Availability",
-    title: "Expand your business beyond borders, let it work round-the-clock",
+    title: "Expand Your Business Beyond Borders, Let It Work Round-The-Clock",
     art: "globe",
     body: [
-      "Customers don’t call during your fixed working hours. Especially when dealing with international clients, as everyone expands their operations globally.",
-      "With international calling and 24/7 availability, Clara helps businesses reach customers globally across different industries and time zones without your team having to stretch every work hour. This builds customer loyalty, signals reliability, and thus enhances your business's credibility and reputation.",
+      "Customers don’t call during your fixed working hours, especially when you’re dealing with international clients. Clara’s 24/7 availability builds customer loyalty, signals reliability, and thus enhances your business’s credibility and reputation.",
     ],
   },
   {
     eyebrow: "Customer Engagement",
-    title: "Every lead and follow-up counts, keep the opportunity moving",
+    title: "Every Lead and Follow-Up Counts, Keep The Opportunity Moving",
     art: "funnel",
     body: [
       "Each missed call and delayed follow-up could mean lost revenue. Clara supports inbound and outbound customer engagement. This helps your business respond to inquiries, follow up with prospects, and keep the customer journey moving.",
@@ -127,64 +127,111 @@ const CAPABILITIES: Capability[] = [
   },
   {
     eyebrow: "Human Hand-off",
-    title: "Pass the conversation. Not the customer's burden",
+    title: "Pass The Conversation. Not The Customer’s Burden",
     art: "handoff",
     body: [
       "Clara recognizes when a conversation needs priority-based escalation to a human agent. It transfers the call to the right team, and the agent assist provides the necessary context to the human agent to efficiently take the conversation forward.",
-      "Your customers can move from AI to human support without having to start over or repeat their information.",
     ],
   },
 ];
 
-const PRODUCTS: { icon: string; title: string; body: string }[] = [
+const PRODUCTS: Product[] = [
   {
     icon: "call_received",
     title: "Inbound Voice AI",
     body: "Handle customer inquiries, service requests, and routine conversations without adding every call to your team's workload. Based on sentiment analysis or complexity of the intent, it handles priority-based escalation and brings in human intervention as needed.",
+    art: "inbound",
+    feature: true,
   },
   {
     icon: "call_made",
     title: "Outbound Voice Agent",
     body: "Reach out to customers across different channels, follow up on leads, share updates, and keep the customer journey active at every stage.",
+    art: "outbound",
+    wide: true,
   },
   {
     icon: "fact_check",
     title: "Auto-Quality Management System",
     body: "Monitor every conversation with human and AI agents, have the agent analyze sentiment, and provide insights for informed decision-making accordingly.",
+    art: "quality",
+    wide: true,
   },
   {
     icon: "dialpad",
     title: "Conversational IVR",
     body: "Go beyond traditional menu-based interactions and choose conversational voice experiences that understand what your caller needs and act accordingly.",
+    art: "ivr",
   },
   {
     icon: "conversion_path",
     title: "Workflow Automation",
     body: "Connect your conversations with defined business systems, databases, and workflows to trigger bookings, updates, follow-ups, and related actions.",
+    art: "workflow",
   },
   {
     icon: "extension",
     title: "Smart Integration",
     body: "Clara can be integrated into your existing business system to coordinate various actions, such as messaging, CRM updates, calling functions, and API interactions.",
+    art: "integration",
+    wide: true,
   },
 ];
 
-const STEPS: { title: string; body: string }[] = [
+/* "What that means for your team": one step per implementation phase, in the scroll
+   stepper. `short` names a step on the track; `labels` caption the step's drawing. */
+const STEPS: ProcessStep[] = [
   {
     title: "Workflow audit and identification of opportunities for improvement",
-    body: "We work with your team to understand recurring calls and manual tasks and identify hidden operational gaps where Clara can make a difference. Further, we discuss and assess your current systems, requirements, and integration needs.",
+    short: "Workflow audit",
+    description:
+      "We work with your team to understand recurring calls and manual tasks and identify hidden operational gaps where Clara can make a difference. Further, we discuss and assess your current systems, requirements, and integration needs.",
+    labels: ["Workflows", "Integrations", "Gaps"],
+    highlights: [
+      { title: "Rigorous stability research", detail: "Context, language, latency" },
+      { title: "Stronger POC confidence", detail: "See it work, then commit" },
+      { title: "100+ integrations", detail: "Deep read and write-back" },
+      { title: "Human-like conversations", detail: "With high intelligence" },
+    ],
   },
   {
     title: "Build a state-of-the-art system",
-    body: "We set up Clara around your custom business needs using advanced prompt engineering, defined actions, workflows, and APIs. This creates a system that suits your operations and works with existing software.",
+    short: "Build the system",
+    description:
+      "We set up Clara around your custom business needs using advanced prompt engineering, defined actions, workflows, and APIs. This creates a system that suits your operations and works with existing software.",
+    labels: ["Prompts", "Actions & APIs", "Workflows"],
+    highlights: [
+      { title: "Prompt caching", detail: "Lower AI cost per call" },
+      { title: "99% transcript accuracy", detail: "Improved STT models" },
+      { title: "Human-like conversations", detail: "With high intelligence" },
+      { title: "Ultra-low-latency LLMs", detail: "Anthropic + Gemma 4 31B" },
+    ],
   },
   {
     title: "Testing and deployment",
-    body: "We collaborate with your team to integrate Clara. After configuration and testing, we deploy it into your operations or as a standalone, so you can begin handling the specific use case.",
+    short: "Test & deploy",
+    description:
+      "We collaborate with your team to integrate Clara. After configuration and testing, we deploy it into your operations or as a standalone, so you can begin handling the specific use case.",
+    labels: ["Configure", "Test", "Deploy"],
+    highlights: [
+      { title: "Quick live call", detail: "One-click test, no phone" },
+      { title: "Multi-turn context", detail: "Remembers the whole call" },
+      { title: "Seamless language switch", detail: "Changes mid-call" },
+      { title: "Auto campaign scheduling", detail: "Campaigns run themselves" },
+    ],
   },
   {
     title: "Continuously improve and scale",
-    body: "We don’t stop at deployment. We monitor performance, use business success metrics to find opportunities for improvement, and fine-tune it over time. This helps expand Clara's use cases across different conversations and improve ROI.",
+    short: "Improve & scale",
+    description:
+      "We don’t stop at deployment. We monitor performance, use business success metrics to find opportunities for improvement, and fine-tune it over time. This helps expand Clara's use cases across different conversations and improve ROI.",
+    labels: ["Performance", "Metrics", "ROI"],
+    highlights: [
+      { title: "LMS integrations", detail: "Learning systems linked" },
+      { title: "Complete DIY mode", detail: "Your team edits anytime" },
+      { title: "Analytics dashboard", detail: "Every metric in one view" },
+      { title: "HA architecture", detail: "No single point of failure" },
+    ],
   },
 ];
 
@@ -353,71 +400,75 @@ export default function Home() {
           <ProblemShowcase items={PROBLEMS} note="Your team is expected to handle it all." />
         </section>
 
-        {/* 4 · Solution */}
-        <section id="solutions" className="scroll-mt-20 px-3 sm:px-6">
-          <div className="dark mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-surface-background py-14 text-content-primary lg:py-20">
-            <div className="mb-12 flex flex-col gap-6 px-6 sm:px-12 lg:flex-row lg:items-end lg:justify-between lg:px-16">
-              <h2 className={`${h2} max-w-xl`}>Meet Clara: Your reliable AICXO</h2>
-              <p className="max-w-md text-base leading-relaxed text-content-secondary">
-                Your agentic AI voice agent, Clara, enables business automation for customer experiences like calls and
-                messaging, and for supporting outcomes.
-              </p>
+        {/* 4 · Solution. The heading holds still while a purple hill rises behind
+            it and turns the screen dark, then scrolls on with the cards. */}
+        <div id="solutions">
+          <ScrollGradientReveal
+            label="Meet Clara"
+            className="overflow-clip rounded-b-[28px]"
+            beforeColor="#fcfcfd"
+            gradient={["#ececff", "#b4b4ec", "#7373c5", "#46468f"]}
+            afterColor="#0c0d0d"
+            scrollLength={2.2}
+            waveWidth={0.45}
+            beforeText=""
+            beforeText2=""
+            afterText=""
+            afterText2=""
+          >
+            <div className="dark pb-14 lg:pb-20">
+              <div className="pt-[30vh]">
+                {/* Text turns from ink to white as the hill reaches it: subheading first, then heading. */}
+                <div className="sticky top-[30vh] flex flex-col items-center gap-6 px-6 text-center">
+                  <h2 className={h2} style={{ color: "color-mix(in srgb, #f2f2f3 clamp(0%, (var(--reveal, 0) - 0.35) * 5000%, 100%), #181a1b)" }}>
+                    MEET CLARA
+                    <br />
+                    <span className="font-normal">Your reliable AICXO</span>
+                  </h2>
+                  <p
+                    className="max-w-xl text-balance text-base leading-relaxed"
+                    style={{ color: "color-mix(in srgb, #d9dbdc clamp(0%, (var(--reveal, 0) - 0.33) * 5000%, 100%), #3d4143)" }}
+                  >
+                    Your agentic AI voice agent, Clara, enables business automation for customer experiences like calls
+                    and messaging, and for supporting outcomes.
+                  </p>
+                </div>
+                <div aria-hidden="true" className="h-[85vh]" />
+              </div>
+              <div className="pt-12">
+                <CapabilityRail items={CAPABILITIES} gutter={insetGutter} />
+              </div>
             </div>
-            <CapabilityRail items={CAPABILITIES} gutter="px-6 sm:px-12 lg:px-16" />
-          </div>
-        </section>
+          </ScrollGradientReveal>
+        </div>
 
         {/* 5 · Product */}
-        <section id="product" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
-          <Pill icon="widgets">Product</Pill>
-          <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className={`${h2} max-w-2xl`}>Clara: The agentic AI for high stakes conversations</h2>
-            <a
-              href="#contact"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-medium uppercase text-content-brand underline-offset-4 hover:underline"
-            >
-              Talk to Clara
-              <Icon name="arrow_forward" size={18} />
-            </a>
-          </div>
-
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PRODUCTS.map((p) => (
-              <article key={p.title} className="clara-card flex flex-col p-8 transition-colors hover:bg-surface-brand-subdued/40">
-                <span className="clara-orb flex size-12 items-center justify-center">
-                  <Icon name={p.icon} size={22} className="text-content-invert" />
-                </span>
-                <h3 className="mt-8 text-xl font-medium tracking-tight text-content-primary">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-content-secondary">{p.body}</p>
-              </article>
-            ))}
+        <section id="product" className={`${insetContainer} scroll-mt-20 py-20 lg:py-28`}>
+          <h2 className={`${h2} text-balance text-center`}>
+            The agentic AI
+            <br />
+            for high stakes conversations
+          </h2>
+          <div className="mt-14">
+            <ProductBento items={PRODUCTS} href="#contact" />
           </div>
         </section>
 
-        {/* 6 · Implementation */}
-        <section id="how-we-work" className="clara-lavender-band scroll-mt-20 py-20 lg:py-28">
-          <div className={container}>
-            <Pill icon="handshake">How we work</Pill>
-            <h2 className={`${h2} mt-5 max-w-3xl`}>We don&apos;t start with deployment, we understand your workflow</h2>
-
-            <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="clara-card relative flex flex-col p-7">
-                  <span className="text-5xl font-bold tracking-tight text-brand-35">0{i + 1}</span>
-                  <h3 className="mt-6 text-lg font-medium leading-snug tracking-tight text-content-primary">{s.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-content-secondary">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        {/* 6 · Implementation: a dark, scroll-driven stepper (sticky for 100svh + 3 × 60svh) */}
+        <ProcessStepper
+          id="how-we-work"
+          className="dark"
+          heading="What that means"
+          headingMuted="for your team"
+          headingClassName={`${h2} text-balance text-center`}
+          steps={STEPS}
+        />
 
         {/* 7 · Use cases */}
-        <section id="use-cases" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
-          <Pill icon="apps">Use cases</Pill>
-          <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className={`${h2} max-w-2xl`}>One platform, multiple AI agents for getting more work done</h2>
-            <p className="max-w-md text-content-secondary lg:text-right">
+        <section id="use-cases" className={`${insetContainer} scroll-mt-20 py-20 lg:py-28`}>
+          <div className="flex flex-col items-center gap-6 text-center">
+            <h2 className={`${h2} max-w-3xl text-balance`}>One platform, multiple AI agents for getting more work done</h2>
+            <p className="max-w-2xl text-balance text-content-secondary">
               Clara is deployed across different use cases, from sales, automation, and collection to appointment
               booking, real-time assistance, and AI recovery for BFSI.
             </p>
@@ -426,7 +477,7 @@ export default function Home() {
 
         {/* Use-case slider: scrolls on its own, pauses on hover, and each card
             reveals its description on hover (or keyboard focus / tap). */}
-        <div className="-mt-6 overflow-hidden pb-20 lg:-mt-12 lg:pb-28">
+        <div className="-mt-6 overflow-hidden pb-20 lg:-mt-14 lg:pb-28">
           <div className="clara-marquee [animation-duration:70s]">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-5 pr-5">
@@ -462,30 +513,17 @@ export default function Home() {
         </div>
 
         {/* 8 · FAQ */}
-        <section id="faq" className={`${container} scroll-mt-20 pb-20 lg:pb-28`}>
-          <Pill icon="help">Frequently asked questions</Pill>
-          <div className="mt-5 flex flex-col gap-6 border-b border-border-divider pb-10 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className={h2}>
-              Frequently asked
-              <br />
-              questions
-            </h2>
-            <p className="max-w-xs text-content-secondary sm:text-right">
-              Clear answers about how Clara works on live calls, compliance and handoffs.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-            <div className="hidden lg:block">
-              <div className="dark sticky top-28 flex aspect-[4/3] max-w-sm flex-col justify-between overflow-hidden rounded-2xl bg-surface-background bg-[url(/backgrounds/card-mesh.webp)] bg-cover bg-center p-6">
-                <span className="clara-orb size-12" />
-                <div>
-                  <p className="text-lg font-medium text-content-primary">Still have questions?</p>
-                  <a href="#contact" className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-50">
-                    Talk to Clara <Icon name="arrow_forward" size={16} />
-                  </a>
-                </div>
-              </div>
+        <section id="faq" className={`${insetContainer} scroll-mt-20 pb-20 lg:pb-28`}>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className={h2}>
+                Frequently asked
+                <br />
+                questions
+              </h2>
+              <p className="mt-6 max-w-xs text-content-secondary">
+                Clear answers about how Clara works on live calls, compliance and handoffs.
+              </p>
             </div>
             <Faq items={FAQ} />
           </div>

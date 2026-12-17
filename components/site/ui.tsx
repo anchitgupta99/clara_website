@@ -2,6 +2,11 @@ import { Icon } from "@/components/icon";
 
 /* Layout and type classes shared by the marketing pages. */
 export const container = "mx-auto w-full max-w-[1440px] px-6 lg:px-[72px]";
+/** Narrower column, 1160px of content: 132px from each side at a 1440px window. */
+export const insetContainer = "mx-auto w-full max-w-[1304px] px-6 lg:px-[72px]";
+/** Same line as insetContainer, as padding for rows that run to the window's edge. */
+export const insetGutter =
+  "px-6 scroll-px-6 lg:px-[max(72px,calc((100%-1160px)/2))] lg:scroll-px-[max(72px,calc((100%-1160px)/2))]";
 export const h2 = "text-4xl font-bold leading-tight tracking-tight text-content-primary sm:text-5xl sm:leading-[56px]";
 
 /** Section tag above each title. */
