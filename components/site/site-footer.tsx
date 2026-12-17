@@ -7,8 +7,9 @@ const FOOTER: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Product",
     links: [
       { label: "AI Voice Agent", href: "/ai-voice-agent" },
+      { label: "Claralens Auto Quality", href: "/claralens" },
+      { label: "Messaging Solutions", href: "/messaging-solutions" },
       { label: "Inbound Voice AI", href: "/#product" },
-      { label: "Outbound Voice Agent", href: "/#product" },
       { label: "Conversational IVR", href: "/#product" },
       { label: "Smart Integration", href: "/#product" },
     ],

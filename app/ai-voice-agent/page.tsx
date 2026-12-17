@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/icon";
+import { AppWindow, CampaignsTable, FunctionDetail, FunctionList } from "@/components/site/clara-ui";
 import {
   EscalationFlow,
   IntegrationHub,
@@ -7,9 +8,11 @@ import {
   IvrVsClara,
   LiveCallCard,
 } from "@/components/site/product-visuals";
+import { Accent, ProductHero, SectionHead, StatsBand, WaveCta, rd } from "@/components/site/redesign";
+import { CardCarousel, FeatureAccordion, type AccordionItem } from "@/components/site/redesign-client";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
-import { ArrowButton, Pill, container, h2, meshStyle } from "@/components/site/ui";
+import { container } from "@/components/site/ui";
 
 /* ---------------------------------------------------------------------------
    Links: set these before launch
@@ -98,65 +101,84 @@ const JSON_LD = {
 
 const LANGUAGES = ["Hindi", "English", "Hinglish", "Regional languages"];
 
-const WORKFLOWS: { icon: string; title: string; body: string }[] = [
+const WORKFLOWS: AccordionItem[] = [
   {
+    eyebrow: "Instead of press 1, press 2",
+    title: "Customers say what they need. Clara takes it from there",
+    icon: "dialpad",
+    chips: ["No menus", "No keywords", "Configured rules"],
+    body: (
+      <p>
+        Clara AI for customer support lets the conversation flow. It follows the rules you configure and triggers
+        actions as needed, so callers never have to work out the next step.
+      </p>
+    ),
+    visual: <IvrVsClara />,
+  },
+  {
+    eyebrow: "Lead qualification",
+    title: "Score the lead on the first call",
     icon: "person_search",
-    title: "Lead qualification",
-    body: "Asks the right questions, scores the lead and passes sales-ready prospects to your team.",
+    chips: ["Qualifying questions", "Lead score", "CRM update"],
+    body: <p>Asks the right questions, scores the lead and passes sales-ready prospects to your team.</p>,
+    visual: <FunctionsWindow selected={0} />,
   },
   {
+    eyebrow: "Outbound call scheduling",
+    title: "Follow-up calls that never stall",
     icon: "call_made",
-    title: "Outbound call scheduling",
-    body: "Schedules and places follow-up calls so automated sales calling never stalls.",
+    chips: ["Campaigns", "Retries", "Call windows"],
+    body: <p>Schedules and places follow-up calls so automated sales calling keeps moving.</p>,
+    visual: <CampaignsWindow />,
   },
   {
+    eyebrow: "Service request checks",
+    title: "Tell customers exactly where things stand",
     icon: "assignment",
-    title: "Service request checks",
-    body: "Looks up the status of a request and tells the customer exactly where it stands.",
+    chips: ["Live lookups", "Status updates"],
+    body: <p>Looks up the status of a request mid-call and tells the customer exactly where it stands.</p>,
+    visual: <FunctionsWindow selected={1} />,
   },
   {
+    eyebrow: "Appointment booking",
+    title: "Book, reschedule or cancel in one conversation",
     icon: "event_available",
-    title: "Appointment booking",
-    body: "Checks availability, then books, reschedules or cancels appointments in one conversation.",
+    chips: ["Availability", "Booking", "Reminders"],
+    body: <p>Checks availability, then books, reschedules or cancels appointments without a hand-off.</p>,
+    visual: <FunctionsWindow selected={2} />,
   },
 ];
 
-const OUTCOMES: { icon: string; title: string; body: string; bg: string }[] = [
+const OUTCOMES = [
   {
     icon: "payments",
     title: "Loan collection & EMI reminders",
     body: "Timely EMI reminder calls, promise-to-pay capture and payment links for banks and NBFCs.",
-    bg: "/backgrounds/usecase-8.webp",
   },
   {
     icon: "verified_user",
     title: "Insurance policy renewals",
     body: "Renewal reminders and policy servicing calls that keep policies active.",
-    bg: "/backgrounds/usecase-6.webp",
   },
   {
     icon: "school",
     title: "Edtech admissions",
     body: "Calls every inquiry, answers course questions and books counselling sessions.",
-    bg: "/backgrounds/usecase-5.webp",
   },
   {
     icon: "build",
     title: "After-sales support",
     body: "Service bookings, warranty questions and feedback calls after every purchase.",
-    bg: "/backgrounds/usecase-1.webp",
   },
   {
     icon: "trending_up",
     title: "Lead qualification",
     body: "Qualifies leads on the first call and makes outbound follow-ups on time.",
-    bg: "/backgrounds/usecase-2.webp",
   },
   {
     icon: "support_agent",
     title: "Escalated conversations",
-    body: "Hands high stakes calls to a human agent, with the full context, when it matters.",
-    bg: "/backgrounds/usecase-9.webp",
+    body: "Hands high-stakes calls to a human agent, with the full context, when it matters.",
   },
 ];
 
@@ -170,12 +192,39 @@ const SUITE: { icon: string; title: string; start?: boolean }[] = [
 ];
 
 /* ---------------------------------------------------------------------------
+   Product screens
+   ------------------------------------------------------------------------- */
+
+const SCREEN = "w-full max-w-[860px] text-left";
+
+/** Campaigns page from the Clara app. */
+function CampaignsWindow() {
+  return (
+    <div className={SCREEN}>
+      <AppWindow icon="campaign" title="Campaigns" action="New Campaign">
+        <CampaignsTable />
+      </AppWindow>
+    </div>
+  );
+}
+
+/** Functions page: the APIs Clara can call mid-conversation. */
+function FunctionsWindow({ selected = 1 }: { selected?: number }) {
+  return (
+    <div className={`${SCREEN} flex flex-col gap-2 sm:flex-row`}>
+      <FunctionList selected={selected} />
+      <FunctionDetail />
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------------------
    Page
    ------------------------------------------------------------------------- */
 
 export default function AiVoiceAgentPage() {
   return (
-    <div id="top" className="bg-surface-background text-content-primary">
+    <div id="top" className={`${rd.canvas} text-[#070706]`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
@@ -184,222 +233,183 @@ export default function AiVoiceAgentPage() {
 
       <main>
         {/* 1 · Hero: missed calls are lost customers */}
-        <section className="clara-hero-bg relative overflow-hidden pt-20">
-          <div className={`${container} dark relative pb-32 pt-20 sm:pt-24 lg:pb-48`}>
-            <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
-              <div>
-                <Pill icon="graphic_eq">AI voice agent for businesses in India</Pill>
-                <h1 className="mt-6 text-[44px] font-bold leading-[1.08] tracking-[-0.02em] text-content-primary sm:text-6xl lg:text-[72px]">
-                  Don&apos;t let a missed call become a lost customer
-                </h1>
+        <ProductHero
+          badge={{ icon: "graphic_eq", label: "AI voice agent for businesses in India" }}
+          title={
+            <>
+              Don&apos;t let a missed call become a <Accent>lost customer</Accent>
+            </>
+          }
+          description={
+            <p>
+              Every missed inquiry, delayed follow-up and unresolved query gives your competitors a hidden edge. Clara,
+              an AI voice agent for businesses, makes sure your conversations don&apos;t stop at unanswered calls.
+            </p>
+          }
+          cta={{ href: TRY_CLARA_URL, label: "Try Clara", external: true }}
+          aside="Inbound & outbound calls, 24/7"
+          notch="Every call has a next step."
+          tabs={[
+            { label: "Inbound call", icon: "call_received", content: <LiveCallCard /> },
+            { label: "Outbound campaigns", icon: "campaign", content: <CampaignsWindow /> },
+            { label: "Mid-call actions", icon: "bolt", content: <FunctionsWindow /> },
+          ]}
+        />
 
-                <div className="mt-8 flex max-w-xl items-center gap-5 border-l-2 border-brand-50 pl-5">
-                  <p className="text-5xl font-bold tracking-tight text-brand-50">77%</p>
-                  <p className="text-[15px] leading-snug text-content-primary">
-                    of customers expect to interact with someone immediately when they contact a company.
-                    <span className="mt-1 block text-xs text-content-secondary">Source: Salesforce</span>
-                  </p>
-                </div>
-
-                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-content-primary">
-                  Every missed inquiry, delayed follow-up, and unresolved customer query gives your competitors a hidden
-                  edge. Clara, an AI voice agent for businesses, ensures your business conversations don&apos;t stop at
-                  unanswered calls.
-                </p>
-                <div className="mt-10 flex flex-wrap items-center gap-6">
-                  <ArrowButton href={TRY_CLARA_URL} label="Try Clara" external />
-                  <p className="flex items-center gap-2 text-sm text-content-secondary">
-                    <Icon name="swap_calls" size={18} className="text-brand-50" />
-                    Inbound &amp; outbound calls, 24/7
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex justify-center lg:justify-end">
-                <LiveCallCard />
-              </div>
-            </div>
+        {/* 2 · The 77% stat */}
+        <section className="px-3 pt-24 sm:px-6 lg:pt-32">
+          <div className="mx-auto max-w-[1400px]">
+            <StatsBand
+              eyebrow="Customers won't wait"
+              litIcon="phone_in_talk"
+              title={
+                <>
+                  77% of customers expect to talk to someone <Accent dark>the moment they call</Accent>
+                </>
+              }
+              body="Clara picks up every call, in the customer's language, and keeps the conversation moving until there's an outcome."
+              stats={[
+                { value: "77%", label: "Expect an immediate response", note: "Source: Salesforce" },
+                { value: "24/7", label: "Inbound and outbound", note: "No missed calls after hours" },
+                { value: "3", label: "Languages, mid-call", note: "Hindi, English and Hinglish" },
+                { value: "3x", label: "Lower investment", note: "When you add the rest of the suite" },
+              ]}
+            />
           </div>
         </section>
 
-        {/* 2 · Priority-based escalation */}
-        <section id="escalation" className="scroll-mt-20 px-3 sm:px-6">
-          <div
-            className="clara-mesh dark mx-auto max-w-[1400px] rounded-[28px] bg-surface-background px-6 py-14 text-content-primary sm:px-12 lg:px-16 lg:py-20"
-            style={meshStyle("/backgrounds/panel-mesh.webp", { ratio: "6 / 5", size: "62%", mobileSize: "200%", x: "58%" })}
-          >
-            <Pill icon="call_split">Voicebot with live agent handoff</Pill>
-            <div className="mb-14 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className={`${h2} max-w-2xl`}>
-                All customers don&apos;t need an agent. But each one deserves the right response.
-              </h2>
-              <p className="max-w-md text-base leading-relaxed text-content-secondary">
-                Clara understands customer intent, understands conversation context, and analyzes priority-based
-                escalation workflows. It resolves routine queries automatically, while high stakes or complex
-                conversations are routed to a human for handoff.
-              </p>
-            </div>
+        {/* 3 · Priority-based escalation */}
+        <section id="escalation" className={`${container} scroll-mt-20 py-24 lg:py-32`}>
+          <SectionHead
+            eyebrow="Voicebot with live agent handoff"
+            title={
+              <>
+                All customers don&apos;t need an agent. <Accent>Each one deserves the right response.</Accent>
+              </>
+            }
+            body="Clara reads intent and context, then follows priority-based escalation rules. Routine queries are resolved automatically; high-stakes or complex conversations go to a human with a warm transfer."
+            className="mb-14"
+          />
+          <div className={`${rd.stage} ${rd.dots} p-4 sm:p-8`}>
             <EscalationFlow />
           </div>
         </section>
 
-        {/* 3 · Multilingual intent */}
-        <section id="multilingual" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+        {/* 4 · Multilingual intent */}
+        <section id="multilingual" className="scroll-mt-20 border-y border-[#e5e5df] bg-white py-24 lg:py-32">
+          <div className={`${container} grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-16`}>
             <div>
-              <Pill icon="translate">Multilingual voicebot for Indian languages</Pill>
-              <h2 className={`${h2} mt-5`}>Your customers speak naturally, Clara understands intent without keywords</h2>
-              <p className="mt-6 text-lg leading-relaxed text-content-secondary">
-                Unlike other bots that rely on keywords, Clara understands customer intent through analysis. It
-                retrieves relevant information, executes the trigger&apos;s setup as needed, and responds without
-                scripted responses.
-              </p>
+              <SectionHead
+                align="left"
+                eyebrow="Multilingual voicebot for Indian languages"
+                title={
+                  <>
+                    Your customers speak naturally. <Accent>Clara understands intent</Accent>, not keywords
+                  </>
+                }
+                body="Unlike bots that rely on keywords, Clara works out what the caller means, retrieves the right information, runs the actions you've set up and replies without a script."
+              />
               <ul className="mt-8 flex flex-wrap gap-2">
                 {LANGUAGES.map((l) => (
-                  <li key={l} className="rounded-full border border-border-divider px-4 py-1.5 text-sm text-content-primary">
+                  <li key={l} className={`${rd.chip} inline-flex items-center gap-1.5`}>
+                    <Icon name="translate" size={14} />
                     {l}
                   </li>
                 ))}
               </ul>
             </div>
-            <IntentTranscript />
+            <div className={`${rd.stage} ${rd.dots} flex justify-center p-4 sm:p-8`}>
+              <IntentTranscript />
+            </div>
           </div>
         </section>
 
-        {/* 4 · Workflows, not IVR menus */}
-        <section id="workflows" className="clara-lavender-band scroll-mt-20 py-20 lg:py-28">
+        {/* 5 · Workflows, not IVR menus */}
+        <section id="workflows" className={`${container} scroll-mt-20 py-24 lg:py-32`}>
+          <SectionHead
+            eyebrow="Replace IVR with an AI voicebot"
+            title={
+              <>
+                Don&apos;t make customers find the next step. <Accent>Clara handles the workflow.</Accent>
+              </>
+            }
+            body="Lead qualification, outbound scheduling, service request checks or appointment booking: Clara follows the configured rules and triggers actions as needed."
+            className="mb-14"
+          />
+          <FeatureAccordion items={WORKFLOWS} />
+        </section>
+
+        {/* 6 · Integrations */}
+        <section id="integrations" className="scroll-mt-20 border-y border-[#e5e5df] bg-white py-24 lg:py-32">
           <div className={container}>
-            <Pill icon="dialpad">Replace IVR with an AI voicebot</Pill>
-            <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className={`${h2} max-w-3xl`}>
-                Don&apos;t wait for customers to figure out the next step. Our AI voice agent handles the workflow.
-              </h2>
-              <p className="max-w-md text-content-secondary">
-                Clara AI for customer support lets the conversations flow. Whether it&apos;s about lead qualification,
-                scheduling an outbound call, checking a service request, or using an AI voice agent for appointment
-                booking, Clara has you covered. It follows the configured rules and triggers actions as needed.
-              </p>
-            </div>
-
-            <div className="mt-14">
-              <IvrVsClara />
-            </div>
-
-            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {WORKFLOWS.map((w) => (
-                <li key={w.title} className="clara-card flex flex-col p-7">
-                  <span className="clara-orb flex size-12 items-center justify-center">
-                    <Icon name={w.icon} size={22} className="text-content-invert" />
-                  </span>
-                  <h3 className="mt-6 text-lg font-medium tracking-tight text-content-primary">{w.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-content-secondary">{w.body}</p>
-                </li>
-              ))}
-            </ul>
+            <SectionHead
+              eyebrow="Voicebot with CRM integration"
+              title={
+                <>
+                  A unified workflow, <Accent>not random jigsaw pieces</Accent>
+                </>
+              }
+              body="Clara connects conversations, customer data and workflows in one AI conversation engine, with Salesforce, Zoho, LeadSquared or your preferred CRM, plus cloud telephony and your dialer."
+              className="mb-14"
+            />
+            <IntegrationHub />
           </div>
         </section>
 
-        {/* 5 · Integrations */}
-        <section id="integrations" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
-          <Pill icon="extension">Voicebot with CRM integration</Pill>
-          <div className="mb-14 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className={`${h2} max-w-2xl`}>Get a unified workflow instead of random jigsaw pieces</h2>
-            <p className="max-w-md text-content-secondary">
-              Clara connects conversations, customer data, business workflows, and integrations in a unified AI
-              conversation engine. The voicebot integration with Salesforce, Zoho, LeadSquared, or other preferred CRMs
-              makes it easier. From the first call to the final solution, Clara simplifies using an AI voicebot with
-              cloud telephony and a dialer.
-            </p>
-          </div>
-          <IntegrationHub />
+        {/* 7 · Business outcomes */}
+        <section id="outcomes" className={`${container} scroll-mt-20 py-24 lg:py-32`}>
+          <CardCarousel
+            cards={OUTCOMES}
+            header={
+              <SectionHead
+                align="left"
+                eyebrow="AI calling agent for businesses in India"
+                title={
+                  <>
+                    Turn automated calls into <Accent>business outcomes</Accent>
+                  </>
+                }
+                body={
+                  <p className="max-w-2xl">
+                    Clara does more than answer calls. It qualifies leads, makes outbound calls and hands escalated
+                    conversations to a person when human judgement is needed.
+                  </p>
+                }
+              />
+            }
+          />
         </section>
 
-        {/* 6 · Business outcomes */}
-        <section id="outcomes" className="scroll-mt-20 px-3 sm:px-6">
-          <div className="dark mx-auto max-w-[1400px] rounded-[28px] bg-surface-background px-6 py-14 text-content-primary sm:px-12 lg:px-16 lg:py-20">
-            <Pill icon="target">AI calling agent for businesses in India</Pill>
-            <div className="mb-14 mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className={`${h2} max-w-2xl`}>Turn AI automated calls into meaningful business outcomes</h2>
-              <p className="max-w-md text-base leading-relaxed text-content-secondary">
-                Unlike traditional voicebots, Clara does more than answer calls. Clara can qualify leads, make outbound
-                calls, and handle escalated conversations when human intervention is needed.
-              </p>
-            </div>
-
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {OUTCOMES.map((o) => (
-                <li
-                  key={o.title}
-                  className="clara-mesh group flex min-h-[260px] flex-col justify-end rounded-2xl bg-surface-secondary p-6"
-                  style={meshStyle(o.bg, { size: "78%", y: "38%" })}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-background via-surface-background/70 to-transparent" />
-                  <div className="relative">
-                    <span className="flex size-11 items-center justify-center rounded-xl border border-border-subdued bg-surface-overlay backdrop-blur">
-                      <Icon name={o.icon} size={22} className="text-brand-50" />
-                    </span>
-                    <h3 className="mt-5 text-xl font-medium tracking-tight text-content-primary">{o.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-content-secondary">{o.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* 7 · Enterprise scale */}
-        <section id="scale" className={`${container} scroll-mt-20 py-20 lg:py-28`}>
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div>
-              <Pill icon="domain">Conversational AI voicebot for enterprises</Pill>
-              <h2 className={`${h2} mt-5`}>Scalable conversational AI voicebot for enterprises without scaling complexity</h2>
-              <p className="mt-6 text-lg leading-relaxed text-content-secondary">
-                Clara AICXO scales with your business needs. Begin by automating customer conversations with an AI voice
-                agent for contact centers.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-content-secondary">
-                Further, if you already use a voicebot agent, get an IVR, cloud telephony, predictive calling, a WhatsApp
-                bot, or Claralens quality management to reduce investment by 3x.
-              </p>
-              <div className="mt-10">
-                <ArrowButton href={DEMO_VIDEO_URL} label="Watch an AI voicebot free demo video instantly" icon="play_arrow" />
-              </div>
-            </div>
-
-            <div className="clara-card flex flex-col p-6 sm:p-8">
-              <div className="flex items-baseline justify-between gap-4 border-b border-border-divider pb-6">
-                <p className="text-sm font-medium text-content-secondary">One platform, add as you grow</p>
-                <p className="text-right">
-                  <span className="text-4xl font-bold tracking-tight text-content-brand">3x</span>
-                  <span className="block text-xs text-content-secondary">lower investment</span>
+        {/* 8 · Enterprise scale */}
+        <section id="scale" className={`${container} scroll-mt-20 pb-24 lg:pb-32`}>
+          <WaveCta
+            title="Scale your voicebot, not your complexity"
+            body={
+              <>
+                <p>
+                  Start by automating customer conversations with an AI voice agent. Add IVR, cloud telephony,
+                  predictive calling, a WhatsApp bot or Claralens quality management as you grow, and cut investment by
+                  3x.
                 </p>
-              </div>
-              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-                {SUITE.map((s) => (
-                  <li
-                    key={s.title}
-                    className={`flex items-center gap-3 rounded-2xl p-4 ${
-                      s.start ? "bg-surface-brand-subdued sm:col-span-2" : "bg-surface-secondary"
-                    }`}
-                  >
-                    <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
-                        s.start ? "clara-orb" : "bg-surface-primary"
+                <ul className="mt-6 flex flex-wrap justify-center gap-2">
+                  {SUITE.map((st) => (
+                    <li
+                      key={st.title}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium ${
+                        st.start ? "bg-white text-[#46468a]" : "bg-white/15 text-white"
                       }`}
                     >
-                      <Icon name={s.icon} size={20} className={s.start ? "text-content-invert" : "text-brand-25"} />
-                    </span>
-                    <span className="font-medium text-content-primary">{s.title}</span>
-                    {s.start && (
-                      <span className="ml-auto rounded-full bg-surface-primary px-2.5 py-1 text-xs font-medium text-content-brand">
-                        Start here
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+                      <Icon name={st.icon} size={15} />
+                      {st.title}
+                      {st.start && <span className="text-[11px] text-[#7373c5]">· start here</span>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            }
+            primary={{ href: DEMO_VIDEO_URL, label: "Watch an AI voicebot free demo video instantly" }}
+            secondary={{ href: TRY_CLARA_URL, label: "Try Clara" }}
+          />
         </section>
       </main>
 
@@ -407,3 +417,4 @@ export default function AiVoiceAgentPage() {
     </div>
   );
 }
+

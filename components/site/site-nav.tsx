@@ -6,10 +6,20 @@ import { useState } from "react";
 import { Icon } from "@/components/icon";
 
 /* Absolute paths so the links work from every page, not only the homepage. */
-const LINKS = [
+type NavLink = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string; icon: string; sub: string }[];
+};
+
+const LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Solutions", href: "/#solutions" },
-  { label: "Product", href: "/ai-voice-agent" },
+  { label: "Products", href: "/ai-voice-agent", children: [
+    { label: "AI Voice Agent", href: "/ai-voice-agent", icon: "graphic_eq", sub: "Inbound and outbound AI calling" },
+    { label: "Claralens", href: "/claralens", icon: "fact_check", sub: "Auto quality for every conversation" },
+    { label: "Messaging Solutions", href: "/messaging-solutions", icon: "forum", sub: "WhatsApp, RCS and SMS" },
+  ] },
   { label: "How we work", href: "/#how-we-work" },
   { label: "Use cases", href: "/#use-cases" },
   { label: "FAQ", href: "/#faq" },
@@ -29,9 +39,11 @@ export function SiteNav() {
         {/* Pill menu, centred on the page like the hero below it */}
         <ul className="absolute left-1/2 top-1/2 hidden h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full bg-surface-background p-1 shadow-[inset_0_0_0_1px_var(--color-brand-90),0_1px_2px_rgba(27,27,60,0.04)] lg:flex">
           {LINKS.map((link) => {
-            const active = link.href === pathname;
+            const active = link.children
+              ? link.children.some((c) => c.href === pathname)
+              : link.href === pathname;
             return (
-              <li key={link.href}>
+              <li key={link.href} className={link.children ? "group/menu relative" : undefined}>
                 <a
                   href={link.href}
                   aria-current={active ? "page" : undefined}
@@ -42,7 +54,33 @@ export function SiteNav() {
                   }`}
                 >
                   {link.label}
+                  {link.children && (
+                    <Icon name="expand_more" size={16} className="ml-0.5 transition-transform group-hover/menu:rotate-180" />
+                  )}
                 </a>
+                {link.children && (
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100">
+                    <ul className="w-80 rounded-2xl border border-brand-90 bg-white p-2 shadow-[0_20px_40px_-16px_rgba(27,27,60,0.25)]">
+                      {link.children.map((c) => (
+                        <li key={c.href}>
+                          <a
+                            href={c.href}
+                            aria-current={c.href === pathname ? "page" : undefined}
+                            className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-95"
+                          >
+                            <span className="clara-orb flex size-9 shrink-0 items-center justify-center">
+                              <Icon name={c.icon} size={18} className="text-white" />
+                            </span>
+                            <span>
+                              <span className="block text-sm font-medium text-content-primary">{c.label}</span>
+                              <span className="block text-xs text-content-secondary">{c.sub}</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             );
           })}
@@ -69,7 +107,10 @@ export function SiteNav() {
 
       {open && (
         <ul className="flex flex-col gap-1 border-t border-border-subdued px-6 pb-6 pt-2 lg:hidden">
-          {[...LINKS, { label: "Talk to Clara", href: "#contact" }].map((link) => (
+          {[
+            ...LINKS.flatMap((l): { label: string; href: string }[] => l.children ?? [l]),
+            { label: "Talk to Clara", href: "#contact" },
+          ].map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}

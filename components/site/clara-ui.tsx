@@ -20,7 +20,7 @@ import { Icon } from "@/components/icon";
 
 /* --- Shared atoms --------------------------------------------------------- */
 
-type Tone = "success" | "warning" | "neutral" | "info" | "error";
+export type Tone = "success" | "warning" | "neutral" | "info" | "error";
 
 const PILL: Record<Tone, { bg: string; dot: string; text: string }> = {
   success: { bg: "bg-[#e8f6ee]", dot: "bg-[#2f9e63]", text: "text-[#1f7a4d]" },
@@ -41,19 +41,19 @@ export function StatusPill({ tone, children }: { tone: Tone; children: ReactNode
 }
 
 /** The app's brand gradient, used on avatars, icon badges and the play button. */
-const BRAND_FILL =
+export const BRAND_FILL =
   "bg-[linear-gradient(160deg,#a1a1ec_0%,#7373c5_100%)] border border-[#46468f] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]";
 
 /** Page frame of every app screen (components/page-shell.tsx). */
-const WINDOW =
+export const WINDOW =
   "overflow-hidden rounded-[18px] border border-[#ece9f8] bg-white shadow-[0px_1px_3px_rgba(27,27,60,0.06),0px_10px_30px_-8px_rgba(70,70,143,0.16)]";
 
-const TABLE_HEAD =
+export const TABLE_HEAD =
   "bg-[linear-gradient(rgb(240,241,247)_0%,rgb(228,229,238)_100%)] border-b border-b-[#c6c7d8] text-[11px] font-semibold uppercase tracking-[0.6px] text-[#6b6a86]";
-const TABLE_ROW =
+export const TABLE_ROW =
   "border-b border-b-[#e7e8f0] last:border-b-0 bg-[linear-gradient(rgb(252,252,254)_0%,rgb(247,248,251)_100%)]";
 
-const CARD = "overflow-hidden rounded-xl border border-[#ece9f8] bg-white shadow-[0_1px_2px_rgba(27,27,60,0.04)]";
+export const CARD = "overflow-hidden rounded-xl border border-[#ece9f8] bg-white shadow-[0_1px_2px_rgba(27,27,60,0.04)]";
 
 /* --- Dashboard ------------------------------------------------------------ */
 
@@ -130,11 +130,14 @@ export function Bubble({
   agent,
   time,
   active,
+  label,
   children,
 }: {
   agent?: boolean;
   time: string;
   active?: boolean;
+  /** Speaker label; defaults to Agent / Caller. */
+  label?: string;
   children: ReactNode;
 }) {
   return (
@@ -159,7 +162,7 @@ export function Bubble({
           {children}
         </div>
         <div className="mt-1 flex items-center gap-1.5 px-1 text-[10.5px] text-[#9997b5]">
-          <span className="font-semibold uppercase tracking-[0.3px]">{agent ? "Agent" : "Caller"}</span>
+          <span className="font-semibold uppercase tracking-[0.3px]">{label ?? (agent ? "Agent" : "Caller")}</span>
           <span className="font-mono tabular-nums">{time}</span>
         </div>
       </div>
@@ -251,30 +254,37 @@ export function DetailRow({ label, children }: { label: string; children: ReactN
 }
 
 /** Header and tabs of the call-record drawer. */
+const DRAWER_TABS: [string, string][] = [
+  ["Record", "graphic_eq"],
+  ["Analysis", "auto_awesome"],
+  ["History", "history"],
+];
+
 export function RecordDrawerHeader({
   tab,
   compact,
   name = "Rahul Mehta",
   sub = "+91 98••• ••210 · Dec 12, 4:18 PM",
+  channel = "Voice",
+  tabs = DRAWER_TABS,
 }: {
-  tab: "Record" | "Analysis" | "History";
+  tab: string;
   /** Tabs only. */
   compact?: boolean;
   name?: string;
   sub?: string;
+  /** Channel badge next to the name. */
+  channel?: string;
+  /** [label, icon] pairs; defaults to Record / Analysis / History. */
+  tabs?: [string, string][];
 }) {
-  const tabs: [string, string][] = [
-    ["Record", "graphic_eq"],
-    ["Analysis", "auto_awesome"],
-    ["History", "history"],
-  ];
   return (
     <>
       {!compact && <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[16px] font-bold text-[#23223a]">{name}</span>
-            <span className="rounded-full bg-[#f0f0f4] px-2 py-0.5 text-[10px] font-semibold text-[#6b6a86]">Voice</span>
+            <span className="rounded-full bg-[#f0f0f4] px-2 py-0.5 text-[10px] font-semibold text-[#6b6a86]">{channel}</span>
           </div>
           <span className="text-[12px] text-[#9997b5]">{sub}</span>
         </div>
